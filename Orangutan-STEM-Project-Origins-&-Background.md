@@ -1,4 +1,4 @@
-# Project Origins
+#@ Project Origins
 
 Back in the summer of 2019, I wanted to advance my software and data engineering skills. When I was trying to determine the best options to improve, I looked at graduate school programs, certifications, and boot camps. At the time, I worked at a boutique technology consultancy that employed many elite engineers that gained new skills through passion projects they did outside of working hours. Towards the end of 2019, I went on an orangutan trekking tour in Northern Sumatra, Indonesia. I have always been passionate about farming, nature, and hiking, and wanted to create a project that benefitted the local Sumatran community, the nearby Gunung Leuser National Park, and advanced my own technical skillset. I proposed investing in a plot of land with the owner of the trekking company where we sought to construct a farm, guest accommodations, and create data systems that help inform insights needed for successful agricultural practices.
 
