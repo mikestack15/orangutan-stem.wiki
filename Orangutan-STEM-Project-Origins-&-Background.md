@@ -4,6 +4,8 @@ Back in the summer of 2019, I wanted to advance my software and data engineering
 
 Three and a half years later, 'Orangutan STEM' cultivated to being one of the final products of this project. We have a beautiful 3+ year old orchard that grows mango, avocado, cinnamon, guava, and many other unique species of crops. Our land also has three guest rooms, a full-service restaurant, wifi, and an amazing team. Some of our team is directly involved in ensuring our data systems are physically intact (for relevant sensors), and will even begin conducting the drone surveys in early 2024.
 
+My personal investment into this project for the purchase of the land, irrigation controls, street, electric, plumbing, wifi, guest rooms, restaurant, data systems, and other farm upkeep totals almost $100,000. All revenue generated from accommodation stays, restaurant, orchard harvests, and trekking tours are kept by Indonesian locals. If you want to support the project, take a trip to visit our Orchard and book a trekking tour!
+
 Our accommodations are available for rent, we can organize a trekking tour in the nearby jungle, and provide 24/7 ride service between the Medan airport and our orchard.
 
 ### One of our Three Accomomdations
@@ -18,7 +20,7 @@ Our accommodations are available for rent, we can organize a trekking tour in th
 
 
 
-## III. My Background
+## III. My Background & Philosophy
 
 I started as a data professional in 2015 when I did a data analyst summer internship and senior year co-op at a fleet management company. I began full-time employment in 2016 at the same company working as a Data Analyst, Data Scientist, and did a short stint as a Product Manager before departing after almost 4 years at the company. I moved to working on the Modern Data Practice team at a consultancy in downtown Chicago. After spending time around many cutting-edge data projects for two years, I went on to work at a biomaterials manufacturing company as a Data Engineer.
 
@@ -26,9 +28,7 @@ My densest period of time spent on data infrastructure implementation for produc
 
 I embrace the technology renaissance we are currently undergoing. These past two decades will be an inflection point of exponential growth (or turmoil) due to the rapid advancement of technologies. I am an advocate to learning free, community-driven tools, hence a lot of the frameworks being open-source. With a large community of data professionals out there, and now chatGPT, there are plenty of additional resources to help advance one's knowledge in this domain. In the year 2023, language models, open-source sdk's, and the maturity of cloud products have really opened up a whirlwind of opportunity for data professionals. Just like every major Industrial Revolution, people worry that jobs will be absorbed by technology, but the opposite has occurred in the past 150 years.
 
-I have worked many different data projects, where I walked into no preexisting data infrastructure or legacy systems that needed modernization. I was responsible for evaluating, architecting, and implementing high-value data solutions. I have worked as a Data Scientist, Product Manager, Consultant, Data Engineer, and am currently the Manager of Data Science and Engineering for a company that specializes in self-service retail technology.
-
-My personal investment into this project for the purchase of the land, irrigation controls, street, electric, plumbing, wifi, guest rooms, restaurant, data systems, and other farm upkeep totals almost $100,000. All revenue generated from accommodation stays, restaurant, orchard harvests, and trekking tours are kept by Indonesian locals. If you want to support the project, take a trip to visit our Orchard and book a trekking tour!
+I have worked many different data projects, where I walked into no preexisting data infrastructure or legacy systems that needed modernization. I was responsible for evaluating, architecting, and implementing high-value data solutions. I have been a Data Analyst, Data Scientist, Product Manager, Consultant, Data Engineer, and am currently the Manager of Data Science and Engineering for a company that specializes in self-service retail technology.
 
 I hope to keep this repository continuously up to date, and use it as a sandbox for testing technologies that we implement as pipelines on our farm in Sumatra.
 
