@@ -13,6 +13,12 @@ Installing on Windows
 Installing on MacOS
 
 Installing on Linux (AWS EC2)
+
+
+Make sure the correct versions of Docker and Docker Compose are installed:
+`docker --version`
+`docker-compose --version`
+
 ## IV. Open Weather Map API
 
 
