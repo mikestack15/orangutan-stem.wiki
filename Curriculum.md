@@ -23,6 +23,10 @@
 9. Designing Data (Dimensional) Models - Facts and Dimensions (June 2023)
 10. OpenCV and Image AI with Python (July 2023)
 11. BI Tools - Past, Present, and Future (August 2023)
+12. Mage - The Replacement to Airflow (September 2023)
+13. Data Processing with Pandas (October 2023)
+14. Data Processing with Pola.rs (October 2023)
+15. Data Processing with PySpark (October 2023)
 
 
 
