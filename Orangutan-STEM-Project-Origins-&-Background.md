@@ -6,6 +6,7 @@ Three and a half years later, 'Orangutan STEM' cultivated to being one of the fi
 
 Our accommodations are available for rent, we can organize a trekking tour in the nearby jungle, and provide 24/7 ride service between the Medan airport and our orchard.
 
+### One of our Three Accomomdations
 <img src="https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/orangutan_orchard_room_one.JPG" width="240" height="200">
 
 ## II. Check us out!
