@@ -8,7 +8,7 @@ My personal investment into this project for the purchase of the land, irrigatio
 
 Our accommodations are available for rent, we can organize a trekking tour in the nearby jungle, and provide 24/7 ride service between the Medan airport and our orchard.
 
-### One of Our Three Accomommdations
+### A. One of Our Three Accommodations
 <img src="https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/orangutan_orchard_room_one.JPG" width="240" height="200">
 
 ## II. Check us out!
@@ -31,5 +31,3 @@ I embrace the technology renaissance we are currently undergoing. These past two
 I have worked many different data projects, where I walked into no preexisting data infrastructure or legacy systems that needed modernization. I was responsible for evaluating, architecting, and implementing high-value data solutions. I have been a Data Analyst, Data Scientist, Product Manager, Consultant, Data Engineer, and am currently the Manager of Data Science and Engineering for a company that specializes in self-service retail technology.
 
 I hope to keep this repository continuously up to date, and use it as a sandbox for testing technologies that we implement as pipelines on our farm in Sumatra.
-
-
