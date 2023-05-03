@@ -7,7 +7,7 @@ Three and a half years later, 'Orangutan STEM' cultivated as the final product o
 
 Our accommodations are available for rent, and we can organize a trekking tour in the nearby jungle. 
 
-Check us out!
+## Check us out!
 
 [Instagram](https://www.instagram.com/sumatra_orangutan_treks/)
 
