@@ -5,7 +5,7 @@
 3. Project, Curriculum, and Data Systems Overview:
 4. Activity 1: Raspberry Pi Still-Frame Optic Sensor Pipeline (Available May 2023)
 5. Activity 2: Open Weather Map API data pipeline with AWS EC2, Docker, Airflow, S3, GCS, and BigQuery (Available May 2023)
-6. Activity 3: Google Apps Agriculture Survey Form Collection (Available June 2023)
+6. Activity 3: Google API's Agricultural Survey Forms Pipeline (Available June 2023)
 7. Activity 4: Raspberry Pi temperature, humidity, pressure, and (Available July 2023)
 8. Activity 5: Drone Survey Image Pipeline with opencv and YOLOv8 (Available October 2023)
 9. Activity 6: Raspberry Pi Soil Sensor (Available October 2023)
@@ -21,7 +21,7 @@
 6. RESTful API's (May 2023)
 7. Data Catalogs, Data Lineage, and Master Data Management (June 2023)
 9. Designing Data (Dimensional) Models - Facts and Dimensions (June 2023)
-10. OpenCV and Image AI with Python (July 2023)
+10. Building OpenCV and Image AI data pipelines with Python (July 2023)
 11. BI Tools - Past, Present, and Future (August 2023)
 12. Mage - The Replacement to Airflow (September 2023)
 13. Data Processing with Pandas (October 2023)
