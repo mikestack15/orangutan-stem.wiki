@@ -1,4 +1,4 @@
-## Project Origins
+## I. Project Origins
 
 Back in the summer of 2019, I wanted to advance my software and data engineering skills. When I was trying to determine the best options to improve, I looked at graduate school programs, certifications, and boot camps. At the time, I worked at a boutique technology consultancy that employed many elite engineers that gained new skills through passion projects they did outside of working hours. Towards the end of 2019, I went on an orangutan trekking tour in Northern Sumatra, Indonesia. I have always been passionate about farming, nature, and hiking, and wanted to create a project that benefitted the local Sumatran community, the nearby Gunung Leuser National Park, and advanced my own technical skillset. I proposed investing in a plot of land with the owner of the trekking company where we sought to construct a farm, guest accommodations, and create data systems that help inform insights needed for successful agricultural practices.
 
@@ -6,14 +6,14 @@ Three and a half years later, 'Orangutan STEM' cultivated to being one of the fi
 
 Our accommodations are available for rent, we can organize a trekking tour in the nearby jungle, and provide 24/7 ride service between the Medan airport and our orchard.
 
-## Check us out!
+## II. Check us out!
 
 [Instagram](https://www.instagram.com/sumatra_orangutan_treks/)
 
 [TripAdvisor](https://www.tripadvisor.com/Attraction_Review-g680012-d10821923-Reviews-Sumatra_Orang_Utan_Treks-Bukit_Lawang_North_Sumatra_Sumatra.html)
 
 
-## My Background
+## III. My Background
 
 I started as a data professional in 2015 when I did a data analyst summer internship and senior year co-op at a fleet management company. I began full-time employment in 2016 at the same company working as a Data Analyst, Data Scientist, and did a short stint as a Product Manager before departing after almost 4 years at the company. I moved to working on the Modern Data Practice team at a consultancy in downtown Chicago. After working on many cutting-edge data projects for two years, I went on to work at a biomaterials manufacturing company as a Data Engineer.
 
