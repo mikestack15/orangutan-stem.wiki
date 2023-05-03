@@ -8,7 +8,7 @@
 6. Activity 3: Google API's Agricultural Survey Forms Pipeline (Available June 2023)
 7. Activity 4: Raspberry Pi temperature, humidity, and pressure data pipeline (Available July 2023)
 8. Activity 5: Drone Survey Image Data Pipeline with opencv and YOLOv8 (Available October 2023)
-9. Activity 6: Raspberry Pi Soil Sensor (Available October 2023)
+9. Activity 6: Raspberry Pi Soil Sensor Data Pipeline (Available October 2023)
 10. Bonus Activity: Language Model API's as Analytical Query Engines (Available December 2023)
 
 
