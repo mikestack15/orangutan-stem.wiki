@@ -1,4 +1,4 @@
-## YouTube Curriculum
+## I. YouTube Curriculum
 
 1. Project Intro Video
 2. Requirements: Setup local codebase and ensure all requirements are satisfied
@@ -12,7 +12,7 @@
 10. Bonus Activity: Language Model API's as Analytical Query Engines (Available December 2023)
 
 
-## Supporting Wiki's & Videos
+## II. Supporting Wiki's & Videos
 1. Intro to Airflow and Modern Use-Cases (May 2023)
 2. Mastering AWS, GCP, and Azure on a Budget (May 2023)
 3. Set up AWS EC2 instance for airflow docker build (May 2023)
