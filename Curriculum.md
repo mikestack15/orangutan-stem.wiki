@@ -1,8 +1,8 @@
 ## I. YouTube Curriculum
 
-1. Project Intro Video
-2. Requirements: Setup local codebase and ensure all requirements are satisfied
-3. Project, Curriculum, and Data Systems Overview:
+1. Orangutan STEM Intro Video
+2. Orangutan STEM Project, Curriculum, and Data Systems Overview (May 2023)
+3. Requirements: Setup local codebase and ensure all requirements are satisfied (May 2023)
 4. Activity 1: Raspberry Pi Still-Frame Optic Sensor Pipeline (Available May 2023)
 5. Activity 2: Open Weather Map API data pipeline with AWS EC2, Docker, Airflow, S3, GCS, and BigQuery (Available May 2023)
 6. Activity 3: Google API's Agricultural Survey Forms Pipeline (Available June 2023)
