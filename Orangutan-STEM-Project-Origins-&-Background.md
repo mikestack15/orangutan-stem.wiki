@@ -23,7 +23,7 @@ I have tried to embrace the technology renaissance we are currently undergoing. 
 
 I have worked many different data projects, where I walked into no preexisting data infrastructure or legacy systems that needed modernization. I was responsible for evaluating, architecting, and implementing high-value data solutions. I have worked as a Data Scientist, Product Manager, Consultant, Data Engineer, and am currently the Manager of Data Science and Engineering for a company that specializes in self-service retail technology.
 
-My personal investment into this project for the purchase of the land, irrigation controls, building a street, electric, plumbing, wifi, guest rooms, restaurant, data systems, and other farm upkeep totals almost $100,000. All revenue generated from accommodation stays, restaurant, orchard harvests, and trekking tours are kept by Indonesian locals. If you want to support the project, take a trip to visit our Orchard and book a trekking tour!
+My personal investment into this project for the purchase of the land, irrigation controls, street, electric, plumbing, wifi, guest rooms, restaurant, data systems, and other farm upkeep totals almost $100,000. All revenue generated from accommodation stays, restaurant, orchard harvests, and trekking tours are kept by Indonesian locals. If you want to support the project, take a trip to visit our Orchard and book a trekking tour!
 
 I hope to keep this repository continuously up to date, and use it as a sandbox for testing technologies that we implement as pipelines on our farm in Sumatra.
 
