@@ -1,0 +1,1 @@
+Activity 1: Raspberry Pi Still-Frame Optic Sensor Pipeline
