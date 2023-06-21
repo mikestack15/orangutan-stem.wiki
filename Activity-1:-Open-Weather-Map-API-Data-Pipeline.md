@@ -27,7 +27,7 @@ Install python >=3.7 on your local machine.
 
 [Windows OS Python Installer](https://www.python.org/ftp/python/3.11.4/python-3.11.4-embed-arm64.zip)
 
-To verify python was properly installed, 
+To verify python was properly installed, open terminal/command line/powershell and run,
 
 Mac OS
 
