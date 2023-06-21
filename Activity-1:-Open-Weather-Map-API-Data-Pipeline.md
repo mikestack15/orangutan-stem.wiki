@@ -30,14 +30,9 @@ Install python >=3.7 on your local machine.
 
 To verify python was properly installed, open terminal/command line/powershell and run,
 
-Mac OS
+`python3 --version` (Mac OS)
 
-`python3 --version`
-
-Windows OS
-
-`python --version`
-
+`python --version` (Windows OS)
 
 ### Docker
 
@@ -63,9 +58,27 @@ In the youtube video, I will be using VS (Visual Studio) Code. This is a free op
 
 ### git
 
+Go to the [git-scm](https://git-scm.com/downloads) website and install the appropriate version for your operating system.
 
+To check the install worked successfully, open terminal/command line/powershell and run,
 
+`git -v`
 
 Once you have docker and git installed, you should be good to go!
+
+
+## Clone the orangutan-stem codebase
+
+You will want to make a directory on your machine to easily access the projects you clone from git, or create yourself. Create a directory somewhere on your machine. You can accomplish this with terminal/command line/powershell by writing,
+
+`mkdir orangutan_stem_projects`
+
+Change your current working directory to the new one just created with,
+
+`cd orangutan_stem_projects` 
+
+Once you are in the new directory, you will clone the codebase with the following command on terminal/command line/powershell,
+
+`git clone https://github.com/mikestack15/orangutan-stem.git`
 
 
