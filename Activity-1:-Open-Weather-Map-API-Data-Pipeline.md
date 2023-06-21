@@ -8,7 +8,8 @@
 * GCP GCS
 * GCP BigQuery
 
-Objective: Get local environment, linux server, and cloud services set up, while testing out some of the codebase you can directly pull from the `orangutan-stem` repo. This will give you exposure to some cloud services in AWS and GCP, and show how frameworks such as Apache Airflow, will be used in future activities.
+## Objective 
+Get local environment, linux server, and cloud services set up, while testing out some of the codebase you can directly pull from the `orangutan-stem` repo. This will give you exposure to some cloud services in AWS and GCP, and show how frameworks such as Apache Airflow, will be used in future activities.
 
 ## Local Environment setup
 To get started, be sure to install python, docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS machine, it should already include docker compose.
