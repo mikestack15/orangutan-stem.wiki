@@ -1,9 +1,35 @@
 ## I. AWS Account
-* Setting environment variables
-* root vs iam account
-* set up and test s3
-* set up ec2
-* Run `aws configure`
+
+### Root vs IAM account
+
+You will need to create a root user account in AWS. To accomplish this, follow the instructions in the link below.
+
+[AWS Root User Creation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html)
+
+Once you create a root user, you can create a designated IAM user with the appropriate permissions.
+
+[Create AWS IAM User](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html)
+
+Once you have created a root user and IAM user in AWS (with AdminstratorAccess permissions), go to the Security Credentials tab, then under the Access Keys section, create an access key for the IAM user. This should provide two values, 'Access Key', and 'Secret Access Key'
+
+When you generate the access keys, you will be able to download the credentials as a csv file.
+
+Be sure to install the AWS CLI. MacOS and Windows have an installer package that makes it straight-forward.
+
+[AWS CLI Install](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+
+Once you have aws cli installed on your local machine, run,
+
+`aws configure`
+
+This will prompt you for your Access Key and Secret Access Key, default region, and default output format. Once you have successfully set up the aws cli with `aws configure` you will be able to test it with some of the aws cli commands such as,
+
+`aws s3 ls`
+
+This will list all of the buckets you have in the s3 account that the access keys grant permissions to list.
+
+
+
 ## II. Google Workspace & GCP Account
 Setting up service account with necessary permissions used in activities
 
@@ -12,13 +38,15 @@ Setting up service account with necessary permissions used in activities
 1. Go to [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
 
 Installing on Windows
+
 a. click install for windows, and run the installer. This will automatically put Docker Desktop on your machine (or searchable in windows home)
 
 Installing on MacOS
-a. if using an M1/M2 chip, be sure to select 'Apple Chip'
-b.
+* if using an M1/M2 chip, be sure to select 'Apple Chip'
 
-Installing on Linux (AWS EC2)
+* the installer should then put docker desktop on your machine
+
+Installing on Ubuntu 22 Linux (AWS EC2)
 
 
 Make sure the correct versions of Docker and Docker Compose are installed:
@@ -29,7 +57,10 @@ Make sure the correct versions of Docker and Docker Compose are installed:
 
 ## IV. Open Weather Map API
 
+Note, the api keys take a few hours to start working, and there are some api call limits set with the Open Weather Map API
 
 
 ## V. Raspberry Pi (Relevant Sensor Activities)
 Raspberry Pi 3, 4
+
+Arducam Camera
