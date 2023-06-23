@@ -81,4 +81,37 @@ Once you are in the new directory, you will clone the codebase with the followin
 
 `git clone https://github.com/mikestack15/orangutan-stem.git`
 
+If this is your first time using the git cli, you may be prompted for some authentication/permissions in order to successfully clone the codebase.
+
+Once the codebase is cloned, change directories into the airflow folder
+
+`cd airflow`
+
+Once you are in the airflow directory, you will see a yaml file called, 'docker-compose.yaml'
+
+Run the following command to start the container,
+
+`docker-compose up`
+
+![](https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/airflow_docker_compose_up.png)
+
+
+
+
+There are a lot of ways to set up airflow. Virtual environments, custom machine setup, kubernetes, cloud hosted (GCP-Cloud Composer, AWS-MWAA) and docker just to name the most popular. My preferred approach is with a docker container. It's simple, portable, and can work very well in production-grade enterprise applications. In this demo, I will show how to run it on your local machine, and on a server (AWS EC2)
+
+
+
+
+## Airflow CLI in Docker container
+
+Open up another terminal/powershell/command line prompt, and run,
+
+`cd orangutan-stem-projects/orangutan-stem/airflow`
+
+`docker-compose run airflow-cli bash`
+
+
+
+
 
