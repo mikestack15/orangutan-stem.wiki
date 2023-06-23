@@ -57,10 +57,38 @@ Make sure the correct versions of Docker and Docker Compose are installed:
 
 ## IV. Open Weather Map API
 
-Note, the api keys take a few hours to start working, and there are some api call limits set with the Open Weather Map API
+Note, the api keys take a few hours to start working, and there are some api call limits set with the Open Weather Map API.
+
+To retrieve API keys, you will need to create an account
+
+[Create Open Weather Map Account](https://home.openweathermap.org/users/sign_in)
+
+Once you have created an account, click your profile name at the top right (to the left of the 'Support' button), and click, "My API Keys"
+
+On this page, you will be able to generate an API key that will be used in Activity 1.
 
 
-## V. Raspberry Pi (Relevant Sensor Activities)
-Raspberry Pi 3, 4
+## V. Raspberry Pi
+* Raspberry Pi 3 or 4
 
-Arducam Camera
+> Amazon, MicroCenter, Facebook Marketplace
+
+> ~$35-$110 USD in cost
+
+* Arducam Camera
+
+> Amazon, MicroCenter
+
+> ~$10-$25 USD in cost
+
+* microSD card reader
+
+> BestBuy, Amazon, MicroCenter
+
+> ~$10-$20 USD in cost
+
+* MicroSD card
+
+> BestBuy, Amazon, MicroCenter
+
+> ~$10-$50 USD in cost
