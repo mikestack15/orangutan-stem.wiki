@@ -10,7 +10,7 @@ You will need to create a root user account in AWS. To accomplish this, follow t
 
 Once you create a root user, you can create a designated IAM user with the appropriate permissions.
 
-[Create AWS IAM User](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html)
+[Create AWS IAM User](https://www.techtarget.com/searchcloudcomputing/tutorial/Step-by-step-guide-on-how-to-create-an-IAM-user-in-AWS)
 
 Once you have created a root user and IAM user in AWS (with AdminstratorAccess permissions), go to the Security Credentials tab, then under the Access Keys section, create an access key for the IAM user. This should provide two values, 'Access Key', and 'Secret Access Key'
 
