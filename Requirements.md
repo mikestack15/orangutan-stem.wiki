@@ -20,6 +20,10 @@ Be sure to install the AWS CLI. MacOS and Windows have an installer package that
 
 [AWS CLI Install](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 
+On a Linux machine, you can run,
+
+`sudo apt install awscli`
+
 Once you have aws cli installed on your local machine, run,
 
 `aws configure`
