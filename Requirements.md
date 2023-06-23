@@ -6,6 +6,8 @@ You will need to create a root user account in AWS. To accomplish this, follow t
 
 [AWS Root User Creation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html)
 
+[Root User Creation Step-by-Step](https://repost.aws/knowledge-center/create-and-activate-aws-account)
+
 Once you create a root user, you can create a designated IAM user with the appropriate permissions.
 
 [Create AWS IAM User](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html)
