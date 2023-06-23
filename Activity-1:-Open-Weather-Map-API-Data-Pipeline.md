@@ -64,7 +64,7 @@ To check the install worked successfully, open terminal/command line/powershell 
 
 `git -v`
 
-Once you have docker and git installed, you should be good to go!
+Once you have python, docker, vscode, and git installed, you should be good to go!
 
 
 ## Clone the orangutan-stem codebase
