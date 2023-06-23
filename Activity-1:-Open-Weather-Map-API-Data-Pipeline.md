@@ -30,7 +30,7 @@ Install python >=3.7 on your local machine.
 
 To verify python was properly installed, open terminal/command line/powershell and run,
 
-`python3 --version` (Mac OS)
+`python3 --version` (Mac OS/Linux)
 
 `python --version` (Windows OS)
 
