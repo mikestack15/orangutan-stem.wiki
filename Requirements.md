@@ -2,7 +2,7 @@
 
 ### Root vs IAM account
 
-You will need to create a root user account in AWS. To accomplish this, follow the instructions in the link below.
+You will need to create a root user account in AWS. To accomplish this, follow the instructions in the links below.
 
 [AWS Root User Creation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html)
 
