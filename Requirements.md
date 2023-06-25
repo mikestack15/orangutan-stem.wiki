@@ -43,14 +43,11 @@ Setting up service account with necessary permissions used in activities
 
 1. Go to [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
 
-Installing on Windows
+* **Installing on Windows**: click install for windows, and run the installer. This will automatically put Docker Desktop on your machine (or searchable in windows home)
 
-a. click install for windows, and run the installer. This will automatically put Docker Desktop on your machine (or searchable in windows home)
+* **Installing on MacOS**: if using an M1/M2 chip, be sure to select 'Apple Chip'
 
-Installing on MacOS
-* if using an M1/M2 chip, be sure to select 'Apple Chip'
-
-* the installer should then put docker desktop on your machine
+* once installer finishes, docker desktop should be accessible on your machine (Search windows home, or look in launchpad on mac)
 
 Installing on Ubuntu 22 Linux (AWS EC2)
 
