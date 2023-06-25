@@ -8,7 +8,7 @@ My personal investment into this project for the purchase of the land, irrigatio
 
 Our accommodations are available for rent, we can organize a trekking tour in the nearby jungle, and provide 24/7 ride service between the Medan airport and our orchard.
 
-### A. One of Our Three Accommodations
+### A. One of Our Accommodations
 <img src="https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/orangutan_orchard_room_one.JPG" width="240" height="200">
 
 ## II. Check us out!
