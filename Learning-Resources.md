@@ -40,6 +40,9 @@ Some good resources to try out if you are completely new to the field:
 ## Git & Source Control
 1. [GitHub](https://docs.github.com/en/get-started/quickstart/git-and-github-learning-resources)
 
+## General STEM Skills
+1. [schoolhouse.world](https://schoolhouse.world/)
+
 ## Data Influencers to Follow
 1. Zach Wilson (Data)
 2. Sarah Floris (Machine Learning, Software Engineering)
