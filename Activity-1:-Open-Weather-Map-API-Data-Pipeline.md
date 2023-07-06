@@ -20,13 +20,10 @@ Install python >=3.7 on your local machine.
 
 3.11.4 is probably the best version to install as of 6/21/23
 
-**Mac OS (this link will start the install)**
+**Be sure to select the appropriate version for your operating system**
 
-[MacOS Python Installer](https://www.python.org/ftp/python/3.11.4/python-3.11.4-macos11.pkg)
+[Python Installer](https://www.python.org/downloads/)
 
-**Windows OS (this link will also start the install)**
-
-[Windows OS Python Installer](https://www.python.org/ftp/python/3.11.4/python-3.11.4-embed-arm64.zip)
 
 To verify python was properly installed, open terminal/command line/powershell and run,
 
