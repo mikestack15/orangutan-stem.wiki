@@ -22,7 +22,7 @@ Install python >=3.7 on your local machine.
 
 **Be sure to select the appropriate version for your operating system**
 
-[Python Installer](https://www.python.org/downloads/)
+[Python Installer Download Site](https://www.python.org/downloads/)
 
 
 To verify python was properly installed, open terminal/command line/powershell and run,
