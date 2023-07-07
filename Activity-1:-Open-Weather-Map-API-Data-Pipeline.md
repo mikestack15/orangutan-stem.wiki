@@ -99,6 +99,23 @@ There are a lot of ways to set up airflow. Virtual environments, custom machine 
 
 
 
+## Accessing the Airflow Webserver
+
+If you go to [localhost:8080](localhost:8080), you will see the login screen for the airflow webserver. With the current yaml file cloned from the orangutan-stem repository, you will be able to log in with 
+
+`username: airflow`
+
+`password: airflow`
+
+Once you are logged in, you will see a red banner stating that one of the dag's in the dagbag is broken. This is okay, it is indicating that we need to set up a declared variable in the dag. To do this, go to the top ribbon, under Admin > Variables.
+
+On the Variables page, create a new variable by clicking the blue box with a plus-sign in it. Be sure to name the key, 'open_weather_api_key', and put your Open Weather Map API key you were given as the val. To create an Open Weather Map API key, see [the Requirements Wiki](https://github.com/mikestack15/orangutan-stem/wiki/Requirements#iv-open-weather-map-api).
+
+Once you have the variable set up, the red error banner will disappear, and you will see a dag called, 'extract_open_weather_data_to_lake'
+
+You can click this dag, and attempt running it, however, it will fail on the second task since you have not configured the aws connection to write out the data retrieved from the open weather map api to s3.
+
+
 
 ## Airflow CLI in Docker container
 
