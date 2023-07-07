@@ -101,7 +101,7 @@ There are a lot of ways to set up airflow. Virtual environments, custom machine 
 
 ## Accessing the Airflow Webserver
 
-If you go to [localhost:8080](localhost:8080), you will see the login screen for the airflow webserver. With the current yaml file cloned from the orangutan-stem repository, you will be able to log in with 
+If you go to [localhost:8080](http://localhost:8080/home), you will see the login screen for the airflow webserver. With the current yaml file cloned from the orangutan-stem repository, you will be able to log in with 
 
 `username: airflow`
 
