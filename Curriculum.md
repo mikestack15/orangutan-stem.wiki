@@ -4,8 +4,6 @@
 
 * Orangutan STEM Project, Curriculum, and Data Systems Overview
 
-* Requirements: Setup local codebase and ensure all requirements are satisfied
-
 * Activity 1: Open Weather Map API data pipeline with AWS EC2, Docker, Airflow, S3, GCS, and BigQuery
 
 * Activity 2: Raspberry Pi Still-Frame Optic Sensor Pipeline
