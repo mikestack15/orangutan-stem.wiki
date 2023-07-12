@@ -19,7 +19,7 @@
 ## Objective 
 Get local environment, linux server, and cloud services set up, while testing out some of the codebase you can directly pull from the `orangutan-stem` repo. This will give you exposure to some cloud services in AWS and GCP, and show how frameworks such as Apache Airflow, will be used in future activities.
 
-## Local Environment setup
+## Local environment setup
 To get started, be sure to install python, docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS machine, it should already include docker compose.
 
 ### Python
@@ -107,7 +107,7 @@ There are a lot of ways to set up airflow. Virtual environments, custom machine 
 
 
 
-## Accessing the Airflow Webserver
+## Accessing the airflow webserver
 
 If you go to [localhost:8080](http://localhost:8080/home), you will see the login screen for the airflow webserver. With the current yaml file cloned from the orangutan-stem repository, you will be able to log in with 
 
@@ -125,7 +125,7 @@ You can click this dag, and attempt running it, however, it will fail on the sec
 
 
 
-## Airflow CLI in Docker container
+## Airflow CLI in docker container
 
 Open up another terminal/powershell/command line prompt, and run,
 
