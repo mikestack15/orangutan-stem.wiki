@@ -90,7 +90,7 @@ If this is your first time using the git cli, you may be prompted for some authe
 
 Once the codebase is cloned, change directories into the airflow folder
 
-`cd airflow`
+`cd orangutan-stem/airflow`
 
 Once you are in the airflow directory, you will see a yaml file called, 'docker-compose.yaml'
 
