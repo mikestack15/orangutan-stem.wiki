@@ -72,7 +72,7 @@ To check the install worked successfully, open terminal/command line/powershell 
 Once you have python, docker, vscode, and git installed, you should be good to go!
 
 
-## Clone the orangutan-stem codebase
+## Clone the codebase and run docker container
 
 You will want to make a directory on your machine to easily access the projects you clone from git, or create yourself. Create a directory somewhere on your machine. You can accomplish this with terminal/command line/powershell by writing,
 
