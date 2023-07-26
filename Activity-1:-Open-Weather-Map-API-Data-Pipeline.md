@@ -7,12 +7,13 @@
 
 
 ## Tools
-* AWS (EC2, S3)
+* AWS (S3, EC2)
 * Docker
-* Ubuntu
 * Python
 * Apache Airflow
 * GCP (GCS, BigQuery)
+* Ubuntu
+
 
 ## Objective 
 Get local environment, linux server, and cloud services set up, while testing out some of the codebase you can directly pull from the `orangutan-stem` repo. This will give you exposure to some cloud services in AWS and GCP, and show how frameworks such as Apache Airflow will be used in future activities.
