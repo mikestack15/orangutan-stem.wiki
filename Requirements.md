@@ -60,7 +60,7 @@ Make sure the correct versions of Docker and Docker Compose are installed:
 
 ## IV. Open Weather Map API
 
-Note, the api keys take a few hours to start working, and there are some api call limits set with the Open Weather Map API.
+Note, the api keys take a few hours to start working (I've seen it take up to 12+ hours for api keys to start working upon account creation), and there are some api call limits set with the Open Weather Map API.
 
 To retrieve API keys, you will need to create an account
 
