@@ -175,7 +175,7 @@ Just like the local airflow setup, we will use docker compose to run our contain
 
 `chmod 600 ~/.ssh/orangutan-server-key.pem`
 
-4. Launch the EC2 instance, and once it is provisioned, you will want to allocate an elastic ip
+4. Launch the EC2 instance, and once it is provisioned, you will want to allocate an elastic ip. Be sure to set your security group (inbound rules) to allow TCP traffic (all) for ports 80, 443, and 22.
 
 ### b. Allocate Elastic IP/DNS Record to EC2 Server and Route 53
 
