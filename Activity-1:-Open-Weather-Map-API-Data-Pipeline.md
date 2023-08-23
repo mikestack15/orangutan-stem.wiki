@@ -130,15 +130,15 @@ You can click this dag, and attempt running it, however, it will fail on the sec
 
 You will need to set up three connections for this extract_open_weather_data_to_lake DAG to run successfully:
 
-* `aws_default` // Connection Type: 'Amazon Web Services' // Requires AWS account/access keys/S3 bucket setup
+* `aws_default` // Connection Type: `Amazon Web Services` // Requires AWS account/access keys/S3 bucket setup
 
 1. create a bucket in s3 called, `orangutan-orchard`
 2. go to airflow webserver UI, at the top banner, click Admin -> Connections
-3. Create a connection id, `aws_default`, with connection type 'Amazon Web Services'
+3. Create a connection id, `aws_default`, with connection type `Amazon Web Services`
 4. Add your AWS Access Key and AWS Secret Access Key to the appropriate fields and click save
 
 
-* `bigquery_default` // Connection Type: 'Google Cloud' // Requires GCP Account/BigQuery enabled/scopes listed enabled
+* `bigquery_default` // Connection Type: `Google Cloud` // Requires GCP Account/BigQuery enabled/scopes listed enabled
 
 1. create a connection id, `bigquery_default` with Connection Type `Google Cloud`
 2. enter your gcp project-id
@@ -150,7 +150,7 @@ You will need to set up three connections for this extract_open_weather_data_to_
 * table: `raw_ingested_main_weather_content`
 
 
-* `google_cloud_default` // Connection Type: 'Google Cloud' // Requires GCP Account/Cloud Storage+bucket setup/scopes listed enabled
+* `google_cloud_default` // Connection Type: `Google Cloud` // Requires GCP Account/Cloud Storage+bucket setup/scopes listed enabled
 
 1. create a google cloud storage bucket `orangutan-orchard` and make sure your service account has appropriate permissions
 2. create a connection id, `google_cloud_default` with Connection Type `Google Cloud`
