@@ -22,9 +22,9 @@ To get started, be sure to install python, docker (+ docker compose), and git. I
 
 ### a. Python
 
-Install python >=3.7 on your local machine. Note, the docker image in this activity uses a different version of python than its most recent stable version release.
+Install python >=3.7 on your local machine. Note, the docker image in this activity uses a different version of python than its most recent stable version release. It's useful to have a local version of python installed for writing/testing snippets of code (i.e. testing if your open weather map api key is valid since it takes a few hours to initiate)
 
-3.11.4 is probably the best version to install as of 6/21/23
+Python 3.11.4 is probably the best version to install as of 6/21/23
 
 **Be sure to select the appropriate version for your operating system**
 
@@ -103,7 +103,6 @@ Run the following command to start the container,
 There are a lot of ways to set up airflow. Virtual environments, custom machine setup, kubernetes, cloud hosted (GCP-Cloud Composer, AWS-MWAA) and docker just to name the most popular. My preferred approach is with a docker container. It's simple, portable, and can work very well in production-grade enterprise applications. In this demo, I will show how to run it on your local machine, and on a server (AWS EC2)
 
 
-
 ## VI. Accessing the airflow webserver (Locally)
 
 If you go to [localhost:8080](http://localhost:8080/home), you will see the login screen for the airflow webserver. With the current yaml file cloned from the orangutan-stem repository, you will be able to log in with 
@@ -118,30 +117,54 @@ On the Variables page, create a new variable by clicking the blue box with a plu
 
 Once you have the variable set up, the red error banner will disappear, and you will see a dag called, 'extract_open_weather_data_to_lake'
 
-You can click this dag, and attempt running it, however, it will fail on the second task since you have not configured the aws connection to write out the data retrieved from the open weather map api to s3.
+You can click this dag, and attempt running it, however, it will fail on the second task since you have not configured the aws connection to write out the data retrieved from the open weather map api to s3. The third task will also fail without `bigquery_defaul` and `google_cloud_default` connections set up.
 
 ## VII. Setting up Connections (Locally and Server-side)
 
 You will need to set up three connections for this extract_open_weather_data_to_lake DAG to run successfully:
 
-* 'aws_default' // Connection Type: 'Amazon Web Services' // Requires AWS account/access keys/S3 bucket setup
-* 'bigquery_default' // Connection Type: 'Google Cloud' // Requires GCP Account/BigQuery enabled/scopes listed enabled
-* 'google_cloud_default' // Connection Type: 'Google Cloud' // Requires GCP Account/Cloud Storage+bucket setup/scopes listed enabled
+* `aws_default` // Connection Type: 'Amazon Web Services' // Requires AWS account/access keys/S3 bucket setup
+
+1. create a bucket in s3 called, `orangutan-orchard`
+2. go to airflow webserver UI, at the top banner, click Admin -> Connections
+3. Create a connection id, `aws_default`, with connection type 'Amazon Web Services'
+4. Add your AWS Access Key and AWS Secret Access Key to the appropriate fields and click save
+
+
+* `bigquery_default` // Connection Type: 'Google Cloud' // Requires GCP Account/BigQuery enabled/scopes listed enabled
+
+1. create a connection id, `bigquery_default` with Connection Type `Google Cloud`
+2. enter your gcp project-id
+3. add the scopes `https://www.googleapis.com/auth/bigquery,https://www.googleapis.com/auth/cloud-platform` 
+4. copy and paste your gcp service account json file
+5. create a dataset/table in bigquery in GCP BigQuery UI
+
+
+* `google_cloud_default` // Connection Type: 'Google Cloud' // Requires GCP Account/Cloud Storage+bucket setup/scopes listed enabled
+
+1. create a google cloud storage bucket `orangutan-orchard` and make sure your service account has appropriate permissions
+2. create a connection id, `google_cloud_default` with Connection Type `Google Cloud`
+3. populate project-id, scopes `https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/drive`
+4. copy and paste your gcp service account json file
 
 Once all of these connections are setup, and your open weather map api key is properly activated, the DAG should run end-to-end!
 
 
 ## Setting up this build on EC2 Server with Docker Traefik, Route 53, and Elastic IP (Server-side)
 
-If you navigate through the `orangutan-stem` codebase, you will see that there are several .yml/.yaml files in various directories. Based on where and how we run docker compose, we can utilize specific yaml files in this codebase (as you originally cloned it) to run on an EC2 server. Note, you will have to update some code in the traefik.yml file found in `airflow/compose/prod/traefik/traefik.yml` More is explained on this further down
+If you navigate through the `orangutan-stem` codebase, you will see that there are several .yml/.yaml files in various directories. Based on where and how we run `docker compose`, we can utilize specific yaml files in this codebase (as you originally cloned it) to run on an EC2 server. Note, you will have to update some code in the traefik.yml file found in `airflow/compose/prod/traefik/traefik.yml` More is explained on this further down.
 
 ### a. Setup EC2 Server
 
 Just like the local airflow setup, we will use docker compose to run our container. 
-1. Create an EC2 instance with the latest ubuntu version (22.04 LTS)
-2. For instance type (size) be sure to select a t2.large/t2.xlarge
-3. Create a new ssh access identify file/key as a part of setting up the EC2 instance (.pem file for openssh preferred). Save it as something like 'orangutan-server-key.pem'. On terminal/command prompt, cd into your Downloads directory, and run the following command (with the appropriate file name): `mv orangutan-server-key.pem ~/.ssh/` On windows, you can manually drag it from your Downloads folder into .ssh/ directory.
-4. Launch the instance, and once it is provisioned, you will want to allocate an elastic ip
+
+1. Create an EC2 instance with the latest ubuntu version (22.04.3 LTS)
+2. For instance type (size) be sure to select a t2.large/t2.xlarge since docker requires a good chunk of cpu/memory. Also be sure to make <=200gb of storage on your ec2 instance.
+3. Create a new ssh access identify file/key as a part of setting up the EC2 instance (.pem file for openssh preferred). Save it as something like 'orangutan-server-key.pem'. On terminal/command prompt, cd into your Downloads directory, and run the following command (with the appropriate file name): `mv orangutan-server-key.pem ~/.ssh/` On windows, you can manually drag it from your Downloads folder into .ssh/ directory (usually found in your C drive). If on a mac, you may have to run the following command for the .pem file to be properly accessed,
+
+`chmod 600 ~/.ssh/orangutan-server-key.pem`
+
+4. Launch the EC2 instance, and once it is provisioned, you will want to allocate an elastic ip
 
 ### b. Allocate Elastic IP/DNS Record to EC2 Server and Route 53
 
@@ -149,7 +172,7 @@ We will want to assign the ec2 instance an elastic ip so it has a stable and fix
 
 1. Within EC2, on the left-hand menu-bar select "Elastic IP's" and click "Allocate IP Address". Once the Elastic IP is created, be sure to assign it your newly created EC2 instance
 2. Navigate to Route 53, and on the left-hand menu click, 'Registered Domains -> Register Domains'
-3. You can find a cheap domain that you can use to point your elastic ip so it can be available on public internet without an ip address, and something more intuitive like, 'airflow.orangutan-stem.com'. Registering a domain takes a few minutes, and costs ~$13 USD annually for low-demand domain names.
+3. You can find a cheap domain that you can use to point your elastic ip so it can be available on public internet without an ip address, and something more intuitive like, 'airflow.orangutan-stem.com'. Registering a domain takes a few minutes to a few hours, and costs ~$13 USD annually for low-demand domain names.
 4. Once your domain is registered, go to 'Hosted Zones' on the left-hand menu. Add a new hosted zone for 'airflow.{yourdomainname.com}'. Replace {yourdomainname.com} with your newly registered domain and don't forget the 'airflow' subdomain prefix. Once 'airflow.yourdomainname.com' is added as a hosted zone, copy and paste the NS record Value(s) to the NS record Value(s) in the 'yourdomainname.com' hosted zone. See screenshots below:
 ![](https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/route_53_add_NS_record_Values.png)
 
@@ -157,10 +180,10 @@ Copy these values, and paste them to the `yourdomainname.com` hosted zone record
 
 ![](https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/route_53_update_dns_value_for_tld.png)
 
-5. Create an `A` record for `airflow` (`airflow.yourdomainname.com`) within the `yourdomainname.com` hosted zone. The value should be the elastic IP address you created earlier.
+5. Create an `A` record for `airflow` (`airflow.yourdomainname.com`) within the `yourdomainname.com` hosted zone. The `Value` should be the elastic IP address you created earlier.
 6. open a terminal/command prompt, and `cd .ssh/`
 7. create a new file (no file extension) called 'config'. This can be done with `New-Item config` on windows or `touch config` on mac/linux os
-8. on your computer's terminal/command prompt, cd into .ssh/, and vim/nano/code . the `config` file with the following content:
+8. on your computer's terminal/command prompt, cd into .ssh/, and vim/nano/code . (to open/edit in vs code) the `config` file with the following content:
 
 `Host airflow.yourdomainname.com
     HostName 3.100.100.100
@@ -242,7 +265,7 @@ Configure Docker to start on boot with systemd
 AIRFLOW_GID=0
 AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false`
 
-3. Traefik is a reverse proxy service and load balancer. It's similar to Nginx if you'r familiar with that. We use traefik to expose apache airflow webserver to the public internet. We will need to update the default authentication password for user airflow in a later step. Without traefik, your airflow webserver would be running on the ec2 instance but not accessible from the public internet. Use vim/nano to modify the `airflow/compose/prod/traefik/traefik.yml` file and update the following three lines with your proper dns name:
+3. Traefik is a reverse proxy service and load balancer similar to Nginx. We use traefik to expose the airflow webserver to the public internet. We will need to update the default authentication password for user airflow in a later step. Without traefik, your airflow webserver would be running on the ec2 instance but not accessible from the public internet. Use vim/nano to modify the `airflow/compose/prod/traefik/traefik.yml` file and update the following three lines with your proper dns name:
 
 `[line 25]      email: "mailbox@mail.airflow.orangutan-stem.com" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
  [line 34]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
@@ -265,7 +288,7 @@ AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false`
 
 `docker compose -f prod.yaml up -d`
 
-5. if you go to your 'airflow.yourdomainname.com' you should be able to proceed to the airflow webserver with user airflow, password airflow. You should update this immediately! A way to do this is with the airflow cli, which comes with the docker build. Open a new ssh terminal to your ec2 instance, and run,
+5. if you go to your public domain, `airflow.yourdomainname.com` you should be able to proceed to the airflow webserver with user airflow, password airflow. You should update this immediately! A way to do this is with the airflow cli, which comes with the docker build. Open a new ssh terminal to your ec2 instance, and run,
 
 `cd orangutan-stem-projects/orangutan-stem/airflow`
 
@@ -290,3 +313,14 @@ You will need the user 'airflow' created and saved in the database in order for 
           --lastname Airflow \
           --role Admin \
           --email airflow@example.org`
+
+to kill the docker container running airflow-cli after complete with the steps above, open a new ssh terminal to your ec2 server and type,
+
+`docker ps` to identify which container is running airflow-cli
+
+and run,
+
+`docker kill {airflow_cli_container_id}` where {airflow_cli_container_id} is the actual alphanumeric container id that needs to be removed. Be sure to not remove any of the other containers as they are necessary to run airflow on EC2.
+
+
+If you made it this far, and completed everything above successfully, you have just constructed a local and server-side, production-grade, airflow environment that is multi-cloud, and can be extremely useful for many different projects!
