@@ -30,7 +30,6 @@ Install python >=3.7 on your local machine. Note, the docker image in this activ
 
 [Python Installer Download Site](https://www.python.org/downloads/)
 
-
 To verify python was properly installed, open terminal/command line/powershell and run,
 
 `python3 --version` (Mac OS/Linux)
@@ -65,7 +64,7 @@ Go to the [git-scm](https://git-scm.com/downloads) website and install the appro
 
 To check the install worked successfully, open terminal/command line/powershell and run,
 
-`git -v`
+`git -v` or `git --version`
 
 Once you have python, docker, vscode, and git installed, you should be good to go!
 
@@ -141,7 +140,7 @@ If you navigate through the `orangutan-stem` codebase, you will see that there a
 Just like the local airflow setup, we will use docker compose to run our container. 
 1. Create an EC2 instance with the latest ubuntu version (22.04 LTS)
 2. For instance type (size) be sure to select a t2.large/t2.xlarge
-3. Create a new ssh access identify file/key as a part of setting up the EC2 instance (.pem file for openssh preferred). Save it as something like 'orangutan-server-key.pem'. On terminal/command prompt, cd into your Downloads directory, and run the following command (with the appropriate file name): `mv orangutan-server-key.pem ~/.ssh/`
+3. Create a new ssh access identify file/key as a part of setting up the EC2 instance (.pem file for openssh preferred). Save it as something like 'orangutan-server-key.pem'. On terminal/command prompt, cd into your Downloads directory, and run the following command (with the appropriate file name): `mv orangutan-server-key.pem ~/.ssh/` On windows, you can manually drag it from your Downloads folder into .ssh/ directory.
 4. Launch the instance, and once it is provisioned, you will want to allocate an elastic ip
 
 ### b. Allocate Elastic IP/DNS Record to EC2 Server and Route 53
@@ -152,9 +151,16 @@ We will want to assign the ec2 instance an elastic ip so it has a stable and fix
 2. Navigate to Route 53, and on the left-hand menu click, 'Registered Domains -> Register Domains'
 3. You can find a cheap domain that you can use to point your elastic ip so it can be available on public internet without an ip address, and something more intuitive like, 'airflow.orangutan-stem.com'. Registering a domain takes a few minutes, and costs ~$13 USD annually for low-demand domain names.
 4. Once your domain is registered, go to 'Hosted Zones' on the left-hand menu. Add a new hosted zone for 'airflow.{yourdomainname.com}'. Replace {yourdomainname.com} with your newly registered domain and don't forget the 'airflow' subdomain prefix. Once 'airflow.yourdomainname.com' is added as a hosted zone, copy and paste the NS record Value(s) to the NS record Value(s) in the 'yourdomainname.com' hosted zone. See screenshots below:
-5. open a terminal/command prompt, and `cd .ssh/`
-6. create a new file (no file extension) called 'config'. This can be done with `New-Item config` on windows or `touch config` on mac/linux os
-7. on your computer's terminal/command prompt, cd into .ssh/, and vim/nano/code . the `config` file with the following content:
+![](https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/route_53_add_NS_record_Values.png)
+
+Copy these values, and paste them to the `yourdomainname.com` hosted zone record in the `Value` section
+
+![](https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/route_53_update_dns_value_for_tld.png)
+
+5. Create an `A` record for `airflow` (`airflow.yourdomainname.com`) within the `yourdomainname.com` hosted zone. The value should be the elastic IP address you created earlier.
+6. open a terminal/command prompt, and `cd .ssh/`
+7. create a new file (no file extension) called 'config'. This can be done with `New-Item config` on windows or `touch config` on mac/linux os
+8. on your computer's terminal/command prompt, cd into .ssh/, and vim/nano/code . the `config` file with the following content:
 
 `Host airflow.yourdomainname.com
     HostName 3.100.100.100
@@ -236,15 +242,11 @@ Configure Docker to start on boot with systemd
 AIRFLOW_GID=0
 AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false`
 
-3. Use vim/nano to modify the `airflow/compose/prod/traefik/traefik.yml` file and update the following three lines:
+3. Traefik is a reverse proxy service and load balancer. It's similar to Nginx if you'r familiar with that. We use traefik to expose apache airflow webserver to the public internet. We will need to update the default authentication password for user airflow in a later step. Without traefik, your airflow webserver would be running on the ec2 instance but not accessible from the public internet. Use vim/nano to modify the `airflow/compose/prod/traefik/traefik.yml` file and update the following three lines with your proper dns name:
 
 `[line 25]      email: "mailbox@mail.airflow.orangutan-stem.com" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
  [line 34]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
  [line 45]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com`
-
-
-
-
 
 
 ## Run Docker Compose to initialize container
@@ -259,33 +261,35 @@ AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false`
 
 3. After this completes, be sure to Ctrl/Cmd + C or exit it some other way. This migrates and seeds the database, which should only need to be done once.
 
-4. Open a new terminal to ssh into your ec2 instance, and cd into the `airflow/` directory, to run,
+4. Open a new terminal to ssh into your ec2 instance, and `cd` into the `airflow/` directory, to run,
 
 `docker compose -f prod.yaml up -d`
 
-5. if you go to your 
-
- 
-
-
-
-
-4. in the same `.ssh/` directory in terminal/command prompt, type `code .` This will open vscode, and allow you to edit the config file more gracefully.
-5. In the config file 
-
-### 
-
-
-
-## Airflow CLI in docker container
-
-Open up another terminal/powershell/command line prompt, and run,
+5. if you go to your 'airflow.yourdomainname.com' you should be able to proceed to the airflow webserver with user airflow, password airflow. You should update this immediately! A way to do this is with the airflow cli, which comes with the docker build. Open a new ssh terminal to your ec2 instance, and run,
 
 `cd orangutan-stem-projects/orangutan-stem/airflow`
 
-`docker-compose run airflow-cli bash`
+`docker compose run airflow-cli bash`
 
+`airflow users create \
+          --username admin \
+          --firstname FIRST_NAME \
+          --lastname LAST_NAME \
+          --role Admin \
+          --email admin@example.org`
 
+Assign a complex password, and delete the airflow user with the following command,
+
+`airflow users delete -u admin`
+
+You will need the user 'airflow' created and saved in the database in order for `docker compose up` commands to work, so recreate it again, but with a secure password 
+
+`airflow users create \
+          --username airflow \
+          --firstname Airflow \
+          --lastname Airflow \
+          --role Admin \
+          --email airflow@example.org`
 
 
 
