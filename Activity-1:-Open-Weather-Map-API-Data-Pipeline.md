@@ -290,6 +290,3 @@ You will need the user 'airflow' created and saved in the database in order for 
           --lastname Airflow \
           --role Admin \
           --email airflow@example.org`
-
-
-
