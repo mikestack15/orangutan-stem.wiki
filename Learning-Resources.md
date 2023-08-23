@@ -1,11 +1,28 @@
-Some good resources to try out if you are completely new to the field:
+If you're new to the field, there are some excellent resources available to help you get started! Learning data engineering/science, software engineering, and general technical skills is an enjoyable experience, made even more accessible with the assistance of language models like ChatGPT.
 
-## I. Python
+I've taught both beginners and intermediate Python students, and below are my favorite resources for learning. It's important to note that mastering Python will take time, so I recommend pairing your Python studies with a strong foundation in general computer science. This will better prepare you for understanding complex codebases like `orangutan-stem`, which demands a comprehensive grasp of various software engineering principles. These include Object-Oriented Programming (OOP), Functional Programming, operating systems, source control, Docker, and command line skills. Additionally, familiarity with Python frameworks like Airflow and SQL tools such as BigQuery and PostgreSQL will also be beneficial.
+
+This learning track will equip you with the skills you need to understand the `orangutan-stem` codebase, setting you on a path to mastering a broad range of data-related software engineering topics. I hope you are able to spin your own portfolio or practice projects off of this codebase!
+
+## Ia. Python
 
 1. [Python Beginner's Guide](https://wiki.python.org/moin/BeginnersGuide)
 2. [Real Python](https://realpython.com/)
 3. [Microsoft Trainings](https://learn.microsoft.com/en-us/training/paths/beginner-python/)
 4. [Learn Python (DataCamp)](https://www.learnpython.org/)
+
+
+## 1b. Computer Science and Software Engineering Foundations
+1. [How Computers Work: Crash Course Computer Science](https://www.youtube.com/watch?v=tpIctyqH29Q&list=PLH2l6uzC4UEW0s7-KewFLBC1D0l6XRfye)
+2. [Data Structures and Algorithms in Python](https://www.youtube.com/watch?v=qvLnteVcC8Q&list=PL1SWSsc5Gso_Cw5Pj2_IAAGuyio0O1x3o)
+3. [Operating Systems: Linux Beginner's Course](https://www.youtube.com/watch?v=sWbUDq4S6Y8)
+4. [Command Line](https://www.youtube.com/watch?v=uwAqEzhyjtw)
+5. [API's: API's with Python](https://www.youtube.com/watch?v=qbLc5a9jdXo)
+6. [Databases: Postgresql](https://www.youtube.com/watch?v=qw--VYLpxG4)
+7. [Networks: Network Engineering](https://www.youtube.com/watch?v=qiQR5rTSshw)
+8. [Testing: PyTest](https://www.youtube.com/watch?v=mzlH8lp4ISA)
+9. [System Administration: Linux System Administration](https://www.youtube.com/watch?v=UCr04qIB7uc)
+10. [Servers: EC2](https://www.youtube.com/watch?v=eaicwmnSdCs&t=4s)
 
 
 ## II. SQL
@@ -22,10 +39,11 @@ Some good resources to try out if you are completely new to the field:
 1. [Kimball](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/books/data-warehouse-dw-toolkit/)
 2. [Pluralsight](https://www.pluralsight.com/courses/modernizing-data-lakes-data-warehouses-google-cloud-5)
 
-## V. Data Lakes
+## V. Data Lakes & Delta Lakes
 1. [Databricks](https://www.databricks.com/discover/data-lakes)
 2. [AWS](https://aws.amazon.com/big-data/datalakes-and-analytics/what-is-a-data-lake/)
 3. [Talend](https://www.talend.com/resources/what-is-data-lake/)
+4. [Delta Lake](https://delta.io/)
 
 ## VI. Data Orchestration Frameworks
 1. [Apache Airflow with Marc Lamberti](https://www.udemy.com/user/lockgfg/)
