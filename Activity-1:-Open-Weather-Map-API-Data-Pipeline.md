@@ -185,10 +185,13 @@ Copy these values, and paste them to the `yourdomainname.com` hosted zone record
 7. create a new file (no file extension) called 'config'. This can be done with `New-Item config` on windows or `touch config` on mac/linux os
 8. on your computer's terminal/command prompt, cd into .ssh/, and vim/nano/code . (to open/edit in vs code) the `config` file with the following content:
 
-`Host airflow.yourdomainname.com
-    HostName 3.100.100.100
-    IdentityFile ~/.ssh/orangutan-server-key.pem
-    User ubuntu`
+```shell
+Host airflow.yourdomainname.com
+  HostName 3.100.100.100
+  IdentityFile ~/.ssh/orangutan-server-key.pem
+  User ubuntu
+```
+
 
 Be sure to replace with your correct dns name (Host), your elastic ip you have assigned to your ec2 instance (HostName), and the correct .pem file name you should have moved to your .ssh/ directory in the earlier step (IdentityFile). User should always be ubuntu for default setup.
 
@@ -203,7 +206,9 @@ You may be prompted to type 'yes', and should see yourself logged into the serve
 Git should be installed by default on the ec2 server ubuntu linux distro. To check run, `git --version`. If this works, run the following commands to clone the `orangutan-stem` repo
 
 `mkdir projects`
+
 `cd projects`
+
 `git clone https://github.com/mikestack15/orangutan-stem.git`
 
 ## Install Docker on EC2 Server
@@ -211,47 +216,67 @@ Once the codebase is cloned, you will have to install docker and docker compose.
 
 Update the apt package index and install packages to allow apt to use a repository over HTTPS and Add Docker's official GPG key:
 
-`sudo apt-get update`
-`sudo apt-get install ca-certificates curl gnupg`
-`sudo install -m 0755 -d /etc/apt/keyrings`
-`curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg`
-`sudo chmod a+r /etc/apt/keyrings/docker.gpg`
+```bash
+sudo apt-get update
+sudo apt-get install ca-certificates curl gnupg
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+```
+
 
 Use the following command to set up the repository:
 
-`echo \
-  "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
-  "$(. /etc/os-release && echo "$VERSION_CODENAME")" stable" | \
-  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null`
+```bash
+echo \ "deb [arch=\"$(dpkg --print-architecture)\" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \ \"$(. /etc/os-release && echo \"$VERSION_CODENAME\")\" stable" | \ sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
+
 
 Update the apt package index
 
-`sudo apt-get update`
+```bash
+sudo apt-get update
+```
 
 Install docker engine, containerd, and docker compose
 
-`sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`
+```bash
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
 
 Verify everything works:
 
-`sudo docker run hello-world`
+```bash
+sudo docker run hello-world
+```
 
 We want to be able to run docker without sudo, and in order to do this, we will need to create a docker group and add authenticated users to it.
 
-`sudo groupadd docker`
+```bash
+sudo groupadd docker
+```
 
-`sudo usermod -aG docker $USER`
+```bash
+sudo usermod -aG docker $USER
+```
 
-`newgrp docker`
+```bash
+newgrp docker
+```
 
 Verify everything works without sudo
 
-`docker run hello-world`
+```bash
+docker run hello-world
+```
 
 Configure Docker to start on boot with systemd
 
-`sudo systemctl enable docker.service`
-`sudo systemctl enable containerd.service`
+```bash
+sudo systemctl enable docker.service
+sudo systemctl enable containerd.service
+```
+
 
 ## Set up an .env file and modify `airflow/compose/prod/traefik/traefik.yml`
 
@@ -261,15 +286,19 @@ Configure Docker to start on boot with systemd
 
 2. use vim/nano to modify the .env file with the following content:
 
-`AIRFLOW_UID=50000
+```bash
+AIRFLOW_UID=50000
 AIRFLOW_GID=0
-AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false`
+AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false
+```
 
 3. Traefik is a reverse proxy service and load balancer similar to Nginx. We use traefik to expose the airflow webserver to the public internet. We will need to update the default authentication password for user airflow in a later step. Without traefik, your airflow webserver would be running on the ec2 instance but not accessible from the public internet. Use vim/nano to modify the `airflow/compose/prod/traefik/traefik.yml` file and update the following three lines with your proper dns name:
 
-`[line 25]      email: "mailbox@mail.airflow.orangutan-stem.com" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
- [line 34]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
- [line 45]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com`
+```bash
+[line 25]      email: "mailbox@mail.airflow.orangutan-stem.com" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
+[line 34]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
+[line 45]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
+```
 
 
 ## Run Docker Compose to initialize container
