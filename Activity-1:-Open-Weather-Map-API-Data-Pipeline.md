@@ -110,7 +110,7 @@ There are a lot of ways to set up airflow. Virtual environments, custom machine 
 
 ## VI. Accessing the airflow webserver (Locally)
 
-If you go to [localhost:8080](http://localhost:8080/home), you will see the login screen for the airflow webserver. With the current yaml file cloned from the orangutan-stem repository, you will be able to log in with 
+After `docker-compose up` finishes running, you can go to [localhost:8080](http://localhost:8080/home), and will see the login screen for the airflow webserver. With the current yaml file cloned from the orangutan-stem repository, you will be able to log in with 
 
 `username: airflow`
 
@@ -122,7 +122,7 @@ Once you are logged in, you will see a red banner stating that one of the dag's 
 
 On the Variables page, create a new variable by clicking the blue box with a plus-sign in it. Be sure to name the key, 'open_weather_api_key', and put your Open Weather Map API key you were given as the val. To create an Open Weather Map API key, see [the Requirements Wiki](https://github.com/mikestack15/orangutan-stem/wiki/Requirements#iv-open-weather-map-api).
 
-Once you have the variable set up, the red error banner will disappear, and you will see a dag called, 'extract_open_weather_data_to_lake'
+Once you have the variable set up, the red error banner will disappear (give it a minute), and you will see a dag called, 'extract_open_weather_data_to_lake'
 
 You can click this dag, and attempt running it, however, it will fail on the second task since you have not configured the aws connection to write out the data retrieved from the open weather map api to s3. The third task will also fail without `bigquery_defaul` and `google_cloud_default` connections set up.
 
@@ -144,7 +144,7 @@ You will need to set up three connections for this extract_open_weather_data_to_
 2. enter your gcp project-id
 3. add the scopes 
 * `https://www.googleapis.com/auth/bigquery,https://www.googleapis.com/auth/cloud-platform` 
-4. copy and paste your gcp service account json file contents to the `Keyfile JSON` field
+4. copy and paste your gcp service account json file contents to the `Keyfile JSON` field (see Requirements wiki on how to create this)
 5. create a dataset/table in bigquery in GCP BigQuery UI
 * dataset: `bukit_lawang_weather`
 * table: `raw_ingested_main_weather_content`
@@ -187,14 +187,14 @@ We will want to assign the ec2 instance an elastic ip so it has a stable and fix
 4. Once your domain is registered, go to 'Hosted Zones' on the left-hand menu. Add a new hosted zone for 'airflow.{yourdomainname.com}'. Replace {yourdomainname.com} with your newly registered domain and don't forget the 'airflow' subdomain prefix. Once 'airflow.yourdomainname.com' is added as a hosted zone, copy and paste the NS record Value(s) to the NS record Value(s) in the 'yourdomainname.com' hosted zone. See screenshots below:
 ![](https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/route_53_add_NS_record_Values.png)
 
-Copy these values, and paste them to the `yourdomainname.com` hosted zone record in the `Value` section
+Copy these `NS` record values, and paste them to the `yourdomainname.com` hosted zone record in the `Value` section
 
 ![](https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/route_53_update_dns_value_for_tld.png)
 
 5. Create an `A` record for `airflow` (`airflow.yourdomainname.com`) within the `yourdomainname.com` hosted zone. The `Value` should be the elastic IP address you created earlier.
 6. open a terminal/command prompt, and `cd .ssh/`
 7. create a new file (no file extension) called 'config'. This can be done with `New-Item config` on windows or `touch config` on mac/linux os
-8. on your computer's terminal/command prompt, cd into .ssh/, and vim/nano/code . (to open/edit in vs code) the `config` file with the following content:
+8. on your computer's terminal/command prompt, cd into .ssh/, and `vim`/`nano`/`code .` (`code .` to open/edit in vs code) the `config` file with the following content:
 
 ```shell
 Host airflow.yourdomainname.com
@@ -295,7 +295,7 @@ sudo systemctl enable containerd.service
 
 `touch .env`
 
-2. use vim/nano to modify the .env file with the following content:
+2. use `vim`/`nano` to modify the .env file with the following content:
 
 ```bash
 AIRFLOW_UID=50000
@@ -303,7 +303,7 @@ AIRFLOW_GID=0
 AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false
 ```
 
-3. Traefik serves as a reverse proxy and load balancer, much like Nginx. We employ Traefik to make the Airflow web server publicly accessible over the internet. As a subsequent step, we will need to update the default authentication password for the Airflow user account. Without Traefik, the Airflow web server would be operational on the EC2 instance but would not be publicly accessible. To modify configurations, you can use text editors like Vim or Nano. Use vim/nano to modify the `airflow/compose/prod/traefik/traefik.yml` file and update the following three lines with your proper dns name:
+3. Traefik serves as a reverse proxy and load balancer, much like Nginx. We employ Traefik to make the Airflow webserver publicly accessible over the internet. As a subsequent step, we will need to update the default authentication password for the Airflow user account. Without Traefik, the Airflow web server would be operational on the EC2 instance but would not be publicly accessible. To modify configurations, you can use text editors like Vim or Nano. Use vim/nano to modify the `airflow/compose/prod/traefik/traefik.yml` file and update the following three lines with your proper dns name:
 
 ```bash
 [line 25]      email: "mailbox@mail.airflow.orangutan-stem.com" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
@@ -321,7 +321,7 @@ AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false
 
 `docker compose -f prod.yaml up airflow-init`
 
-3. After this completes, be sure to Ctrl/Cmd + C or exit it some other way. This migrates and seeds the database, which should only need to be done once.
+3. After this completes, be sure to Ctrl/Cmd + C or exit it some other way. This migrates + seeds the database, which should only need to be done once.
 
 4. Open a new terminal to ssh into your ec2 instance, and `cd` into the `airflow/` directory, to run,
 
