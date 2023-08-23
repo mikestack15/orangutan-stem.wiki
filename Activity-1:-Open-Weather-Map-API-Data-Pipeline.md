@@ -27,7 +27,7 @@ To get started, be sure to install python, docker (+ docker compose), and git. I
 
 ### a. Python
 
-Install python >=3.7 on your local machine. Note, the docker image in this activity uses a different version of python than its most recent stable version release. It's useful to have a local version of python installed for writing/testing snippets of code (i.e. testing if your open weather map api key is valid since it takes a few hours to initiate)
+Install python >=3.7 on your local machine. Note, the docker image in this activity uses a different (older) version of python. It's useful to have a local (and newer) version of python installed for writing/testing snippets of code (i.e. testing if your open weather map api key is valid since it takes a few hours to initiate)
 
 Python 3.11.4 is probably the best version to install as of 6/21/23
 
