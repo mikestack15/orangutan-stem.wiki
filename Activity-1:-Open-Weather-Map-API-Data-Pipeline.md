@@ -5,7 +5,6 @@
 ![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=for-the-badge&logo=Apache%20Airflow&logoColor=white)
 ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white)
 
-
 ## I. Tools
 * AWS (S3, EC2)
 * Docker
@@ -21,7 +20,7 @@ Get local environment, linux server, and cloud services set up, while testing ou
 ## III. Local environment setup
 To get started, be sure to install python, docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS machine, it should already include docker compose.
 
-### Python
+### a. Python
 
 Install python >=3.7 on your local machine. Note, the docker image in this activity uses a different version of python than its most recent stable version release.
 
@@ -38,7 +37,7 @@ To verify python was properly installed, open terminal/command line/powershell a
 
 `python --version` (Windows OS)
 
-### Docker
+### b. Docker
 
 To verify you have docker,
 
@@ -55,12 +54,12 @@ A command you can test on your terminal/command line/windows powershell is,
 This will show what containers, and how many containers are running on your machine.
 
 
-### VS Code
+### c. VS Code
 
 In the youtube video, I will be using VS (Visual Studio) Code. This is a free open-source development editor. Note, this is not a traditional IDE (integrated development environment) such as PyCharm, but it is very popular amongst developers. With all of the extensions VS Code offers, it works very similarly to a traditional IDE.
 
 
-### git
+### d. git
 
 Go to the [git-scm](https://git-scm.com/downloads) website and install the appropriate version for your operating system.
 
@@ -71,7 +70,7 @@ To check the install worked successfully, open terminal/command line/powershell 
 Once you have python, docker, vscode, and git installed, you should be good to go!
 
 
-## Clone the codebase and run docker container
+## VI. Clone the codebase and run docker container
 
 You will want to make a directory on your machine to easily access the projects you clone from git, or create yourself. Create a directory somewhere on your machine. You can accomplish this with terminal/command line/powershell by writing,
 
@@ -87,6 +86,8 @@ Once you are in the new directory, you will clone the codebase with the followin
 
 If this is your first time using the git cli, you may be prompted for some authentication/permissions in order to successfully clone the codebase.
 
+## V. Run Docker Container (Locally)
+
 Once the codebase is cloned, change directories into the airflow folder
 
 `cd orangutan-stem/airflow`
@@ -100,13 +101,11 @@ Run the following command to start the container,
 ![](https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/airflow_docker_compose_up.png)
 
 
-
-
 There are a lot of ways to set up airflow. Virtual environments, custom machine setup, kubernetes, cloud hosted (GCP-Cloud Composer, AWS-MWAA) and docker just to name the most popular. My preferred approach is with a docker container. It's simple, portable, and can work very well in production-grade enterprise applications. In this demo, I will show how to run it on your local machine, and on a server (AWS EC2)
 
 
 
-## Accessing the airflow webserver
+## VI. Accessing the airflow webserver (Locally)
 
 If you go to [localhost:8080](http://localhost:8080/home), you will see the login screen for the airflow webserver. With the current yaml file cloned from the orangutan-stem repository, you will be able to log in with 
 
@@ -122,7 +121,7 @@ Once you have the variable set up, the red error banner will disappear, and you 
 
 You can click this dag, and attempt running it, however, it will fail on the second task since you have not configured the aws connection to write out the data retrieved from the open weather map api to s3.
 
-## Setting up Connections
+## VII. Setting up Connections (Locally and Server-side)
 
 You will need to set up three connections for this extract_open_weather_data_to_lake DAG to run successfully:
 
@@ -133,10 +132,131 @@ You will need to set up three connections for this extract_open_weather_data_to_
 Once all of these connections are setup, and your open weather map api key is properly activated, the DAG should run end-to-end!
 
 
-## Setting up this build on EC2 Server with Docker Traefik, Route 53, and Elastic IP
+## Setting up this build on EC2 Server with Docker Traefik, Route 53, and Elastic IP (Server-side)
 
-If you navigate through the `orangutan-stem` codebase, you will see that there are several .yml/.yaml files in various directories. Based on where and how we run docker compose, we can utilize it to setup
+If you navigate through the `orangutan-stem` codebase, you will see that there are several .yml/.yaml files in various directories. Based on where and how we run docker compose, we can utilize specific yaml files in this codebase (as you originally cloned it) to run on an EC2 server. Note, you will have to update some code in the traefik.yml file found in `airflow/compose/prod/traefik/traefik.yml`
 
+### a. Setup EC2 Server
+
+Just like the local airflow setup, we will use docker compose to run our container. 
+1. Create an EC2 instance with the latest ubuntu version (22.04 LTS)
+2. For instance type (size) be sure to select a t2.large/t2.xlarge
+3. Create a new ssh access identify file/key as a part of setting up the EC2 instance (.pem file for openssh preferred). Save it as something like 'orangutan-server-key.pem'. On terminal/command prompt, cd into your Downloads directory, and run the following command (with the appropriate file name): `mv orangutan-server-key.pem ~/.ssh/`
+4. Launch the instance, and once it is provisioned, you will want to allocate an elastic ip
+
+### b. Allocate Elastic IP/DNS Record to EC2 Server and Route 53
+
+We will want to assign the ec2 instance an elastic ip so it has a stable and fixed ip address
+
+1. Within EC2, on the left-hand menu-bar select "Elastic IP's" and click "Allocate IP Address". Once the Elastic IP is created, be sure to assign it your newly created EC2 instance
+2. Navigate to Route 53, and on the left-hand menu click, 'Registered Domains -> Register Domains'
+3. You can find a cheap domain that you can use to point your elastic ip so it can be available on public internet without an ip address, and something more intuitive like, 'airflow.orangutan-stem.com'. Registering a domain takes a few minutes, and costs ~$13 USD annually for low-demand domain names.
+4. Once your domain is registered, go to 'Hosted Zones' on the left-hand menu. Add a new hosted zone for 'airflow.{yourdomainname.com}'. Replace {yourdomainname.com} with your newly registered domain and don't forget the 'airflow' subdomain prefix. Once 'airflow.yourdomainname.com' is added as a hosted zone, copy and paste the NS record Value(s) to the NS record Value(s) in the 'yourdomainname.com' hosted zone. See screenshots below:
+5. open a terminal/command prompt, and `cd .ssh/`
+6. create a new file (no file extension) called 'config'. This can be done with `New-Item config` on windows or `touch config` on mac/linux os
+7. on your computer's terminal/command prompt, cd into .ssh/, and vim/nano/code . the `config` file with the following content:
+
+`Host airflow.yourdomainname.com
+    HostName 3.100.100.100
+    IdentityFile ~/.ssh/orangutan-server-key.pem
+    User ubuntu`
+
+Be sure to replace with your correct dns name (Host), your elastic ip you have assigned to your ec2 instance (HostName), and the correct .pem file name you should have moved to your .ssh/ directory in the earlier step (IdentityFile). User should always be ubuntu for default setup.
+
+Once you have setup your `config` file properly, you should be able to ssh into your ec2 instance! To do this, open a terminal/command prompt and type:
+
+`ssh airflow.yourdomainname.com`
+
+You may be prompted to type 'yes', and should see yourself logged into the server.
+
+## Clone `orangutan-stem` codebase onto EC2 server
+
+Git should be installed by default on the ec2 server ubuntu linux distro. To check run, `git --version`. If this works, run the following commands to clone the `orangutan-stem` repo
+
+`mkdir projects`
+`cd projects`
+`git clone https://github.com/mikestack15/orangutan-stem.git`
+
+## Install Docker on EC2 Server
+Once the codebase is cloned, you will have to install docker and docker compose. This has to be done through ssh command line/terminal. Be sure to do this in the EC2 instance terminal you should already be presently in.
+
+Update the apt package index and install packages to allow apt to use a repository over HTTPS and Add Docker's official GPG key:
+
+`sudo apt-get update`
+`sudo apt-get install ca-certificates curl gnupg`
+`sudo install -m 0755 -d /etc/apt/keyrings`
+`curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg`
+`sudo chmod a+r /etc/apt/keyrings/docker.gpg`
+
+Use the following command to set up the repository:
+
+`echo \
+  "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+  "$(. /etc/os-release && echo "$VERSION_CODENAME")" stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null`
+
+Update the apt package index
+
+`sudo apt-get update`
+
+Install docker engine, containerd, and docker compose
+
+`sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`
+
+Verify everything works:
+
+`sudo docker run hello-world`
+
+We want to be able to run docker without sudo, and in order to do this, we will need to create a docker group and add authenticated users to it.
+
+`sudo groupadd docker`
+
+`sudo usermod -aG docker $USER`
+
+`newgrp docker`
+
+Verify everything works without sudo
+
+`docker run hello-world`
+
+Configure Docker to start on boot with systemd
+
+`sudo systemctl enable docker.service`
+`sudo systemctl enable containerd.service`
+
+## Set up an .env file
+
+1. Navigate to the airflow/ directory and run the following command,
+
+`touch .env`
+
+2. use vim/nano to modify the .env file with the following content:
+
+`AIRFLOW_UID=50000
+AIRFLOW_GID=0
+AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false`
+
+## Run Docker Compose to initialize container
+
+1. from the `airflow/` directory run the following command:
+
+`docker compose -f prod.yaml build`
+
+2. for first time setup or after the db is cleared, run,
+
+`docker compose -f prod.yaml up airflow-init`
+
+3. 
+
+ 
+
+
+
+
+4. in the same `.ssh/` directory in terminal/command prompt, type `code .` This will open vscode, and allow you to edit the config file more gracefully.
+5. In the config file 
+
+### 
 
 
 
