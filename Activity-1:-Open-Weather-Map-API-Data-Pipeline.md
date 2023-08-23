@@ -124,7 +124,7 @@ You can click this dag, and attempt running it, however, it will fail on the sec
 
 ## Setting up Connections
 
-You will need to set up two connections for this extract_open_weather_data_to_lake DAG to run successfully:
+You will need to set up three connections for this extract_open_weather_data_to_lake DAG to run successfully:
 
 * 'aws_default' // Connection Type: 'Amazon Web Services' // Requires AWS account/access keys/S3 buckets setup
 * 'bigquery_default' // Connection Type: 'Google Cloud' // Requires GCP Account/BigQuery enabled/scopes listed enabled
