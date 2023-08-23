@@ -6,7 +6,7 @@
 ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white)
 
 
-## Tools
+## I. Tools
 * AWS (S3, EC2)
 * Docker
 * Python
@@ -15,15 +15,15 @@
 * Ubuntu
 
 
-## Objective 
+## II. Objective 
 Get local environment, linux server, and cloud services set up, while testing out some of the codebase you can directly pull from the `orangutan-stem` repo. This will give you exposure to some cloud services in AWS and GCP, and show how frameworks such as Apache Airflow will be used in future activities.
 
-## Local environment setup
+## III. Local environment setup
 To get started, be sure to install python, docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS machine, it should already include docker compose.
 
 ### Python
 
-Install python >=3.7 on your local machine. 
+Install python >=3.7 on your local machine. Note, the docker image in this activity uses a different version of python than its most recent stable version release.
 
 3.11.4 is probably the best version to install as of 6/21/23
 
