@@ -130,6 +130,7 @@ You can click this dag, and attempt running it, however, it will fail on the sec
 
 You will need to set up three connections for this extract_open_weather_data_to_lake DAG to run successfully:
 
+1. Connection for S3
 * `aws_default` // Connection Type: `Amazon Web Services` // Requires AWS account/access keys/S3 bucket setup
 
 1. create a bucket in s3 called, `orangutan-orchard`
@@ -137,7 +138,7 @@ You will need to set up three connections for this extract_open_weather_data_to_
 3. Create a connection id, `aws_default`, with connection type `Amazon Web Services`
 4. Add your AWS Access Key and AWS Secret Access Key to the appropriate fields and click save
 
-
+2. Connection for BigQuery
 * `bigquery_default` // Connection Type: `Google Cloud` // Requires GCP Account/BigQuery enabled/scopes listed enabled
 
 1. create a connection id, `bigquery_default` with Connection Type `Google Cloud`
@@ -146,16 +147,17 @@ You will need to set up three connections for this extract_open_weather_data_to_
 * `https://www.googleapis.com/auth/bigquery,https://www.googleapis.com/auth/cloud-platform` 
 4. copy and paste your gcp service account json file contents to the `Keyfile JSON` field (see Requirements wiki on how to create this)
 5. create a dataset/table in bigquery in GCP BigQuery UI
+
 * dataset: `bukit_lawang_weather`
 * table: `raw_ingested_main_weather_content`
 
-
+3. Connection for Google Cloud
 * `google_cloud_default` // Connection Type: `Google Cloud` // Requires GCP Account/Cloud Storage+bucket setup/scopes listed enabled
 
 1. create a google cloud storage bucket `orangutan-orchard` and make sure your service account has appropriate permissions
 2. create a connection id, `google_cloud_default` with Connection Type `Google Cloud`
 3. populate project-id, and add the following scopes:
-* `https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/drive`
+* `https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/sheets`
 4. copy and paste your gcp service account json file contents to the `Keyfile JSON` field
 
 Once all of these connections are setup, and your open weather map api key is properly activated, the DAG should run end-to-end! Your buckets in S3/GCS, and bigquery dataset/table need to be created for the dag to work.
