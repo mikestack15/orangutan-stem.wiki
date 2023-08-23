@@ -5,7 +5,7 @@
 ![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=for-the-badge&logo=Apache%20Airflow&logoColor=white)
 ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white)
 
-YouTube Video Walkthrough: Available August 26th, 2023!
+YouTube Video Walkthrough: Available August 25th, 2023!
 
 [Home](https://github.com/mikestack15/orangutan-stem/wiki)
 
