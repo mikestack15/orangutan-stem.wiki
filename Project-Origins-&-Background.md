@@ -10,7 +10,7 @@ My personal investment in this venture—for the land, irrigation controls, road
 
 We offer rental accommodations and can arrange for trekking tours in the nearby jungle. We also provide round-the-clock transportation service between Medan airport and our orchard for your convenience.
 
-### A. One of Our Accommodations
+### A. One of Our Guest Accommodations
 <img src="https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/orangutan_orchard_room_one.JPG" width="230" height="200">
 
 ## II. Check us out!
