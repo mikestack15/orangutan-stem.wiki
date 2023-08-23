@@ -122,6 +122,22 @@ Once you have the variable set up, the red error banner will disappear, and you 
 
 You can click this dag, and attempt running it, however, it will fail on the second task since you have not configured the aws connection to write out the data retrieved from the open weather map api to s3.
 
+## Setting up Connections
+
+You will need to set up two connections for this extract_open_weather_data_to_lake DAG to run successfully:
+
+* 'aws_default' // Connection Type: 'Amazon Web Services' // Requires AWS account/access keys/S3 buckets setup
+* 'bigquery_default' // Connection Type: 'Google Cloud' // Requires GCP Account/BigQuery enabled/scopes listed enabled
+* 'google_cloud_default' // Connection Type: 'Google Cloud' // Requires GCP Account/Cloud Storage setup/scopes listed enabled
+
+Once all of these connections are setup, and your open weather map api key is properly activated, the DAG should run end-to-end!
+
+
+## Setting up this build on EC2 Server with Docker Traefik, Route 53, and Elastic IP
+
+If you navigate through the `orangutan-stem` codebase, you will see that there are several .yml/.yaml files in various directories. Based on where and how we run docker compose, we can utilize it to setup
+
+
 
 
 ## Airflow CLI in docker container
