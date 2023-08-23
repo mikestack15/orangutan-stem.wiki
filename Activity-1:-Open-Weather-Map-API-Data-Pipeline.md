@@ -138,19 +138,23 @@ You will need to set up three connections for this extract_open_weather_data_to_
 
 1. create a connection id, `bigquery_default` with Connection Type `Google Cloud`
 2. enter your gcp project-id
-3. add the scopes `https://www.googleapis.com/auth/bigquery,https://www.googleapis.com/auth/cloud-platform` 
-4. copy and paste your gcp service account json file
+3. add the scopes 
+* `https://www.googleapis.com/auth/bigquery,https://www.googleapis.com/auth/cloud-platform` 
+4. copy and paste your gcp service account json file contents to the `Keyfile JSON` field
 5. create a dataset/table in bigquery in GCP BigQuery UI
+* dataset: `bukit_lawang_weather`
+* table: `raw_ingested_main_weather_content`
 
 
 * `google_cloud_default` // Connection Type: 'Google Cloud' // Requires GCP Account/Cloud Storage+bucket setup/scopes listed enabled
 
 1. create a google cloud storage bucket `orangutan-orchard` and make sure your service account has appropriate permissions
 2. create a connection id, `google_cloud_default` with Connection Type `Google Cloud`
-3. populate project-id, scopes `https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/drive`
-4. copy and paste your gcp service account json file
+3. populate project-id, and add the following scopes:
+* `https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/drive`
+4. copy and paste your gcp service account json file contents to the `Keyfile JSON` field
 
-Once all of these connections are setup, and your open weather map api key is properly activated, the DAG should run end-to-end!
+Once all of these connections are setup, and your open weather map api key is properly activated, the DAG should run end-to-end! Your buckets in S3/GCS, and bigquery dataset/table need to be created for the dag to work.
 
 
 ## VIII. Setting up this build on EC2 Server with Docker Traefik, Route 53, and Elastic IP (Server-side)
