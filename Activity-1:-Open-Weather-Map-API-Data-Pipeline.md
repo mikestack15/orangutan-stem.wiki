@@ -150,7 +150,7 @@ You will need to set up three connections for this extract_open_weather_data_to_
 Once all of these connections are setup, and your open weather map api key is properly activated, the DAG should run end-to-end!
 
 
-## Setting up this build on EC2 Server with Docker Traefik, Route 53, and Elastic IP (Server-side)
+## VIII. Setting up this build on EC2 Server with Docker Traefik, Route 53, and Elastic IP (Server-side)
 
 If you navigate through the `orangutan-stem` codebase, you will see that there are several .yml/.yaml files in various directories. Based on where and how we run `docker compose`, we can utilize specific yaml files in this codebase (as you originally cloned it) to run on an EC2 server. Note, you will have to update some code in the traefik.yml file found in `airflow/compose/prod/traefik/traefik.yml` More is explained on this further down.
 
@@ -201,7 +201,7 @@ Once you have setup your `config` file properly, you should be able to ssh into 
 
 You may be prompted to type 'yes', and should see yourself logged into the server.
 
-## Clone `orangutan-stem` codebase onto EC2 server
+## IX. Clone `orangutan-stem` codebase onto EC2 server
 
 Git should be installed by default on the ec2 server ubuntu linux distro. To check run, `git --version`. If this works, run the following commands to clone the `orangutan-stem` repo
 
@@ -211,7 +211,7 @@ Git should be installed by default on the ec2 server ubuntu linux distro. To che
 
 `git clone https://github.com/mikestack15/orangutan-stem.git`
 
-## Install Docker on EC2 Server
+## X. Install Docker on EC2 Server
 Once the codebase is cloned, you will have to install docker and docker compose. This has to be done through ssh command line/terminal. Be sure to do this in the EC2 instance terminal you should already be presently in.
 
 Update the apt package index and install packages to allow apt to use a repository over HTTPS and Add Docker's official GPG key:
@@ -278,7 +278,7 @@ sudo systemctl enable containerd.service
 ```
 
 
-## Set up an .env file and modify `airflow/compose/prod/traefik/traefik.yml`
+## XI. Set up an .env file and modify `airflow/compose/prod/traefik/traefik.yml`
 
 1. Navigate to the `airflow/` directory and run the following command,
 
@@ -301,7 +301,7 @@ AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false
 ```
 
 
-## Run Docker Compose to initialize container
+## XII. Run Docker Compose to initialize container
 
 1. from the `airflow/` directory run the following command:
 
