@@ -33,3 +33,5 @@ As we navigate through a technological renaissance, I'm an enthusiastic particip
 I've been involved in a wide range of data projects throughout my career, some starting with no existing data infrastructure, and others involving the modernization of legacy systems. I've been responsible for the evaluation, design, and implementation of high-value data solutions. My professional roles span from Data Analyst and Data Scientist to Product Manager, Consultant, and Data Engineer. I am currently the Manager of Data Science and Engineering at a company specializing in self-service retail technology.
 
 I plan to maintain this repository consistently, using it as a sandbox for testing the technologies we implement in our pipelines on our farm in Sumatra.
+
+[Home](https://github.com/mikestack15/orangutan-stem/wiki)
