@@ -4,6 +4,8 @@ I've taught both beginners and intermediate Python students, and below are my fa
 
 This learning track will equip you with the skills you need to understand the `orangutan-stem` codebase, setting you on a path to mastering a broad range of data-related software engineering topics. I hope you are able to spin your own portfolio or practice projects off of this codebase!
 
+[Home](https://github.com/mikestack15/orangutan-stem/wiki)
+
 ## Ia. Python
 
 1. [Python Beginner's Guide](https://wiki.python.org/moin/BeginnersGuide)
@@ -66,3 +68,5 @@ This learning track will equip you with the skills you need to understand the `o
 2. Sarah Floris (Machine Learning, Software Engineering)
 3. Chip Huyen (Machine Learning, Data)
 4. Marc Lamberti (Data Engineering-Airflow)
+
+[Home](https://github.com/mikestack15/orangutan-stem/wiki)
