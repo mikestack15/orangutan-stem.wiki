@@ -10,7 +10,7 @@ YouTube Video Walkthrough: Available August 25th, 2023!
 [Home](https://github.com/mikestack15/orangutan-stem/wiki)
 
 ## I. Tools
-* AWS (S3, EC2)
+* AWS (S3, EC2, Route 53)
 * Docker
 * Python
 * Apache Airflow
@@ -20,7 +20,7 @@ YouTube Video Walkthrough: Available August 25th, 2023!
 
 ## II. Objective 
 
-Set up your local environment, Linux server, and cloud services by pulling code from the orangutan-stem repository. This will familiarize you with cloud services like AWS and GCP, and introduce you to frameworks such as Apache Airflow.
+Set up your local environment, Linux server, and cloud services by pulling code from the orangutan-stem repository. This will familiarize you with cloud services like AWS and GCP, introduce you to frameworks such as Apache Airflow, and expose you to setting up server-side data applications.
 
 ## III. Local environment setup
 To get started, be sure to install python, docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS desktop with the installer, it should already include docker compose.
