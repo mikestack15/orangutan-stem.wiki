@@ -17,7 +17,8 @@ YouTube Video Walkthrough: Available August 26th, 2023!
 
 
 ## II. Objective 
-Get local environment, linux server, and cloud services set up, while testing out some of the codebase you can directly pull from the `orangutan-stem` repo. This will give you exposure to some cloud services in AWS and GCP, and show how frameworks such as Apache Airflow will be used in future activities.
+
+Set up your local environment, Linux server, and cloud services by pulling code from the orangutan-stem repository. This will familiarize you with cloud services like AWS and GCP, and introduce you to frameworks such as Apache Airflow.
 
 ## III. Local environment setup
 To get started, be sure to install python, docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS machine with the installer, it should already include docker compose.
@@ -294,14 +295,13 @@ AIRFLOW_GID=0
 AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false
 ```
 
-3. Traefik is a reverse proxy service and load balancer similar to Nginx. We use traefik to expose the airflow webserver to the public internet. We will need to update the default authentication password for user airflow in a later step. Without traefik, your airflow webserver would be running on the ec2 instance but not accessible from the public internet. Use vim/nano to modify the `airflow/compose/prod/traefik/traefik.yml` file and update the following three lines with your proper dns name:
+3. Traefik serves as a reverse proxy and load balancer, much like Nginx. We employ Traefik to make the Airflow web server publicly accessible over the internet. As a subsequent step, we will need to update the default authentication password for the Airflow user account. Without Traefik, the Airflow web server would be operational on the EC2 instance but would not be publicly accessible. To modify configurations, you can use text editors like Vim or Nano. Use vim/nano to modify the `airflow/compose/prod/traefik/traefik.yml` file and update the following three lines with your proper dns name:
 
 ```bash
 [line 25]      email: "mailbox@mail.airflow.orangutan-stem.com" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
 [line 34]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
 [line 45]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
 ```
-
 
 ## XII. Run Docker Compose to initialize container
 
@@ -352,6 +352,5 @@ to kill the docker container running airflow-cli after complete with the steps a
 and run,
 
 `docker kill {airflow_cli_container_id}` where {airflow_cli_container_id} is the actual alphanumeric container id that needs to be removed. Be sure to not remove any of the other containers as they are necessary to run airflow on EC2.
-
 
 If you made it this far, and completed everything above successfully, you have just constructed a local and server-side, production-grade, airflow environment that is multi-cloud, and can be extremely useful for many different projects!
