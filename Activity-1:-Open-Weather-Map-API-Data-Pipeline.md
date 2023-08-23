@@ -18,7 +18,7 @@
 Get local environment, linux server, and cloud services set up, while testing out some of the codebase you can directly pull from the `orangutan-stem` repo. This will give you exposure to some cloud services in AWS and GCP, and show how frameworks such as Apache Airflow will be used in future activities.
 
 ## III. Local environment setup
-To get started, be sure to install python, docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS machine, it should already include docker compose.
+To get started, be sure to install python, docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS machine with the installer, it should already include docker compose.
 
 ### a. Python
 
@@ -51,7 +51,7 @@ A command you can test on your terminal/command line/windows powershell is,
 
 `docker ps`
 
-This will show what containers, and how many containers are running on your machine.
+This will show what containers, and how many containers are running on your machine. If you just downloaded docker, there will be none listed.
 
 
 ### c. VS Code
@@ -70,7 +70,7 @@ To check the install worked successfully, open terminal/command line/powershell 
 Once you have python, docker, vscode, and git installed, you should be good to go!
 
 
-## VI. Clone the codebase and run docker container
+## VI. Clone the codebase and run docker container locally
 
 You will want to make a directory on your machine to easily access the projects you clone from git, or create yourself. Create a directory somewhere on your machine. You can accomplish this with terminal/command line/powershell by writing,
 
@@ -125,16 +125,16 @@ You can click this dag, and attempt running it, however, it will fail on the sec
 
 You will need to set up three connections for this extract_open_weather_data_to_lake DAG to run successfully:
 
-* 'aws_default' // Connection Type: 'Amazon Web Services' // Requires AWS account/access keys/S3 buckets setup
+* 'aws_default' // Connection Type: 'Amazon Web Services' // Requires AWS account/access keys/S3 bucket setup
 * 'bigquery_default' // Connection Type: 'Google Cloud' // Requires GCP Account/BigQuery enabled/scopes listed enabled
-* 'google_cloud_default' // Connection Type: 'Google Cloud' // Requires GCP Account/Cloud Storage setup/scopes listed enabled
+* 'google_cloud_default' // Connection Type: 'Google Cloud' // Requires GCP Account/Cloud Storage+bucket setup/scopes listed enabled
 
 Once all of these connections are setup, and your open weather map api key is properly activated, the DAG should run end-to-end!
 
 
 ## Setting up this build on EC2 Server with Docker Traefik, Route 53, and Elastic IP (Server-side)
 
-If you navigate through the `orangutan-stem` codebase, you will see that there are several .yml/.yaml files in various directories. Based on where and how we run docker compose, we can utilize specific yaml files in this codebase (as you originally cloned it) to run on an EC2 server. Note, you will have to update some code in the traefik.yml file found in `airflow/compose/prod/traefik/traefik.yml`
+If you navigate through the `orangutan-stem` codebase, you will see that there are several .yml/.yaml files in various directories. Based on where and how we run docker compose, we can utilize specific yaml files in this codebase (as you originally cloned it) to run on an EC2 server. Note, you will have to update some code in the traefik.yml file found in `airflow/compose/prod/traefik/traefik.yml` More is explained on this further down
 
 ### a. Setup EC2 Server
 
@@ -224,9 +224,9 @@ Configure Docker to start on boot with systemd
 `sudo systemctl enable docker.service`
 `sudo systemctl enable containerd.service`
 
-## Set up an .env file
+## Set up an .env file and modify `airflow/compose/prod/traefik/traefik.yml`
 
-1. Navigate to the airflow/ directory and run the following command,
+1. Navigate to the `airflow/` directory and run the following command,
 
 `touch .env`
 
@@ -235,6 +235,17 @@ Configure Docker to start on boot with systemd
 `AIRFLOW_UID=50000
 AIRFLOW_GID=0
 AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false`
+
+3. Use vim/nano to modify the `airflow/compose/prod/traefik/traefik.yml` file and update the following three lines:
+
+`[line 25]      email: "mailbox@mail.airflow.orangutan-stem.com" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
+ [line 34]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
+ [line 45]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com`
+
+
+
+
+
 
 ## Run Docker Compose to initialize container
 
@@ -246,7 +257,13 @@ AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false`
 
 `docker compose -f prod.yaml up airflow-init`
 
-3. 
+3. After this completes, be sure to Ctrl/Cmd + C or exit it some other way. This migrates and seeds the database, which should only need to be done once.
+
+4. Open a new terminal to ssh into your ec2 instance, and cd into the `airflow/` directory, to run,
+
+`docker compose -f prod.yaml up -d`
+
+5. if you go to your 
 
  
 
