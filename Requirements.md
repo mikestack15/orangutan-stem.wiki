@@ -106,9 +106,6 @@ Remember to review your service accounts and their permissions regularly to ensu
 
 * once installer finishes, docker desktop should be accessible on your machine (Search windows home, or look in launchpad on mac)
 
-Installing on Ubuntu 22 Linux (AWS EC2)
-
-
 Make sure the correct versions of Docker and Docker Compose are installed:
 
 `docker --version`
