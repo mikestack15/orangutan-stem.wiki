@@ -342,9 +342,9 @@ AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false
 
 Assign a complex password, and delete the airflow user with the following command,
 
-`airflow users delete -u admin`
+`airflow users delete -u airflow`
 
-You will need the user 'airflow' created and saved in the database in order for `docker compose up` commands to work, so recreate it again, but with a secure password 
+You will need the user 'airflow' created and saved in the database in order for `docker compose up` commands to work, so recreate it again, but with a secure password (not password==airflow)
 
 `airflow users create \
           --username airflow \
