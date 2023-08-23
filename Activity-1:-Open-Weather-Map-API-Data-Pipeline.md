@@ -313,7 +313,7 @@ AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false
 [line 45]      rule: "Host(`airflow.orangutan-stem.com`)" # need to adjust this with your correct dns name, i.e. airflow.yourdomain.com
 ```
 
-## XII. Run Docker Compose to initialize container
+## XII. Run Docker Compose to initialize container on EC2 Server
 
 1. from the `airflow/` directory run the following command:
 
