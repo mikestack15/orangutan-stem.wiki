@@ -11,7 +11,7 @@ My personal investment in this venture—for the land, irrigation controls, road
 We offer rental accommodations and can arrange for trekking tours in the nearby jungle. We also provide round-the-clock transportation service between Medan airport and our orchard for your convenience.
 
 ### A. One of Our Accommodations
-<img src="https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/orangutan_orchard_room_one.JPG" width="240" height="200">
+<img src="https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/orangutan_orchard_room_one.JPG" width="230" height="200">
 
 ## II. Check us out!
 
@@ -24,7 +24,7 @@ We offer rental accommodations and can arrange for trekking tours in the nearby 
 
 ## III. My Background & Philosophy
 
-My professional journey in data began in 2015 with a summer internship and a senior year co-op at a fleet management firm. This experience segued into a full-time role in 2016 at the same company where I worked in various capacities as a Data Analyst, Data Scientist, and Product Manager. After nearly four years, I moved to a consultancy in downtown Chicago to join the Modern Data Practice team. A further transition took me to a biomaterials manufacturing company, working as a Data Engineer after spending two years immersed in cutting-edge data projects.
+My professional journey in data began in 2015 with a summer internship and a senior year co-op at a fleet management firm. This experience segued into a full-time role in 2016 at the same company where I worked in various capacities as a Data Analyst, Data Scientist, and Product Manager. After nearly four years, I moved to a consultancy in downtown Chicago to join the Modern Data Practice team for 2+ years. A further transition took me to a Breakthrough Energy Ventures biomaterials manufacturing company, working as a Data Engineer.
 
 From 2018 until now, I've devoted extensive time to data infrastructure implementation for production-grade applications. My focus has been on understanding and developing data infrastructure that is immediate, accessible, scalable, low-cost, and minimizes maintenance. The tools in this field have drastically evolved from 2015 to the present day, and as advanced programming languages, libraries, and even AI applications simplify the intricacies of building data infrastructure, we find ourselves needing more data pioneers to fully leverage its potential.
 
