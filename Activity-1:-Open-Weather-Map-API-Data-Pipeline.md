@@ -23,7 +23,7 @@ YouTube Video Walkthrough: Available August 25th, 2023!
 Set up your local environment, Linux server, and cloud services by pulling code from the orangutan-stem repository. This will familiarize you with cloud services like AWS and GCP, and introduce you to frameworks such as Apache Airflow.
 
 ## III. Local environment setup
-To get started, be sure to install python, docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS machine with the installer, it should already include docker compose.
+To get started, be sure to install python, docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS desktop with the installer, it should already include docker compose.
 
 ### a. Python
 
