@@ -24,7 +24,7 @@ YouTube Video Walkthrough: Available August 25th, 2023!
 Set up your local environment, Linux server, and cloud services by pulling code from the `orangutan-stem` repository. This will familiarize you with cloud services like AWS and GCP, introduce you to frameworks such as Apache Airflow, and expose you to setting up server-side data applications.
 
 ## III. Local environment setup
-To get started, you will first want to create an open weather map account, and retrieve an API key. The API keys take a few hours (up to 12+ sometimes), so be patient. There is a code snippet in the python installation section below for testing your new api key on your local IDE/editor, before attempting the airflow DAG version.
+To get started, you will first want to create an open weather map account, and retrieve an API key. The API keys take a few hours (up to 12+ sometimes), so be patient. To create an open weather map account, see the [Open Weather Map API](https://github.com/mikestack15/orangutan-stem/wiki/Requirements#iv-open-weather-map-api) section in the requirements wiki. There is a code snippet in the python installation section below for testing your new api key on your local IDE/editor, before attempting the airflow DAG version.
 
 This activity requires docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS desktop with the installer, it should already include docker compose. In addition, you should also have an AWS account, access/secret key, and a GCP service account. Instructions for setting up your cloud accounts can be found in the requirements wiki.
 
