@@ -49,7 +49,7 @@ pprint.pprint(main_weather_content)
 ```
 
 
-Python 3.11.4 is probably the best version to install as of 6/21/23
+Python 3.11.5 is probably the best version to install as of 8/25/23
 
 **Be sure to select the appropriate version for your operating system**
 
