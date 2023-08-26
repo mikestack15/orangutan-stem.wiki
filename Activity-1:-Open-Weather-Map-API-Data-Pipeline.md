@@ -20,7 +20,7 @@ YouTube Video Walkthrough: Available August 25th, 2023!
 
 ## II. Objective 
 
-Set up your local environment, Linux server, and cloud services by pulling code from the orangutan-stem repository. This will familiarize you with cloud services like AWS and GCP, introduce you to frameworks such as Apache Airflow, and expose you to setting up server-side data applications.
+Set up your local environment, Linux server, and cloud services by pulling code from the `orangutan-stem` repository. This will familiarize you with cloud services like AWS and GCP, introduce you to frameworks such as Apache Airflow, and expose you to setting up server-side data applications.
 
 ## III. Local environment setup
 To get started, you will first want to create an open weather map account, and retrieve an API key. The API keys take a few hours (up to 12+ sometimes), so be patient. There is a code snippet in the python installation section below for testing your new api key on your local IDE/editor, before attempting the airflow DAG version.
@@ -106,7 +106,7 @@ Change your current working directory to the new one just created with,
 
 `cd orangutan_stem_projects` 
 
-Once you are in the new directory, you will clone the codebase with the following command on terminal/command line/powershell,
+Once you are in the new directory, you will clone the `orangutan-stem` codebase with the following command on terminal/command line/powershell,
 
 `git clone https://github.com/mikestack15/orangutan-stem.git`
 
@@ -144,7 +144,7 @@ Once you are logged in, you will see a red banner stating that one of the dag's 
 
 On the Variables page, create a new variable by clicking the blue box with a plus-sign in it. Be sure to name the key, 'open_weather_api_key', and put your Open Weather Map API key you were given as the val. To create an Open Weather Map API key, see [the Requirements Wiki](https://github.com/mikestack15/orangutan-stem/wiki/Requirements#iv-open-weather-map-api).
 
-Once you have the variable set up, the red error banner will disappear (give it a minute), and you will see a dag called, 'extract_open_weather_data_to_lake'
+Once you have the variable set up, the red error banner will disappear (give it a minute and refresh browser), and you will see a dag called, 'extract_open_weather_data_to_lake'
 
 You can click this dag, and attempt running it, however, it will fail on the second task since you have not configured the aws connection to write out the data retrieved from the open weather map api to s3. The third task will also fail without `bigquery_defaul` and `google_cloud_default` connections set up.
 
