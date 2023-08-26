@@ -75,7 +75,7 @@ On the left-hand sidebar, scroll down to "IAM & Admin" and then click on "Servic
 - Click on the created service account.
 - Navigate to the "Keys" tab.
 - Click "Add Key" and choose the key type (typically JSON).
-- This will download a key file. Store this file securely, as it provides access to your GCP resources.
+- This will download a key file. Store this file securely, as it provides access to your GCP resources. We will be copying and pasting the json file contents into airflow to set up gcp connections.
 
 ### 8. Activate the Service Account (Optional)
 If you are using the Google Cloud SDK, you can activate the service account using the following command:
@@ -86,14 +86,11 @@ gcloud auth activate-service-account [ACCOUNT] --key-file=[PATH]
 
 Replace `[ACCOUNT]` with the email address of the service account and `[PATH]` with the path to the downloaded key file.
 
-## Conclusion
-You've successfully created a GCP Service Account and, optionally, downloaded its key file for authentication. Make sure to follow best practices for securing service accounts and their keys.
-
 ## Additional Resources
 - [GCP Service Accounts Documentation](https://cloud.google.com/iam/docs/service-accounts)
 - [GCP Roles Documentation](https://cloud.google.com/iam/docs/understanding-roles)
 
-Remember to review your service accounts and their permissions regularly to ensure they follow the principle of least privilege.
+Remember to review your service accounts and their permissions regularly to ensure they follow the principle of least privilege. Probably a smart idea to set up some billing alerts after creating your service account to avoid unexpected cloud costs.
 
 
 ## III. Docker and Docker Compose
