@@ -6,7 +6,7 @@
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 
 
-YouTube Video Walkthrough: Available August 25th, 2023!
+YouTube Video Walkthrough: Available August 26th, 2023!
 
 [Home](https://github.com/mikestack15/orangutan-stem/wiki)
 
@@ -149,7 +149,7 @@ On the Variables page, create a new variable by clicking the blue box with a plu
 
 Once you have the variable set up, the red error banner will disappear (give it a minute and refresh browser), and you will see a dag called, 'extract_open_weather_data_to_lake'
 
-You can click this dag, and attempt running it, however, it will fail on the second task since you have not configured the aws connection to write out the data retrieved from the open weather map api to s3. The third task will also fail without `bigquery_defaul` and `google_cloud_default` connections set up.
+You can click this dag, and attempt running it, however, it will fail on the second task since you have not configured the aws connection to write out the data retrieved from the open weather map api to s3. The third task will also fail without `bigquery_default` and `google_cloud_default` connections set up.
 
 ## VII. Setting up Connections (Locally and Server-side)
 
