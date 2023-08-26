@@ -34,9 +34,9 @@ This will prompt you for your Access Key and Secret Access Key, default region, 
 
 This will list all of the buckets you have in the s3 account that the access keys grant permissions to list.
 
-## II. Google Workspace & GCP Account
+## II. GCP Account
 
-# How to Set Up a Google Cloud Platform (GCP) Service Account
+### How to Set Up a Google Cloud Platform (GCP) Service Account
 
 ## Introduction
 Service accounts in Google Cloud Platform (GCP) provide a way for applications and services to interact with GCP resources. This guide will walk you through the steps to create and manage a GCP Service Account.
