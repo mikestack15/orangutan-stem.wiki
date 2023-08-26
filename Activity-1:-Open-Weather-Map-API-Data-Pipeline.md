@@ -23,11 +23,31 @@ YouTube Video Walkthrough: Available August 25th, 2023!
 Set up your local environment, Linux server, and cloud services by pulling code from the orangutan-stem repository. This will familiarize you with cloud services like AWS and GCP, introduce you to frameworks such as Apache Airflow, and expose you to setting up server-side data applications.
 
 ## III. Local environment setup
-To get started, be sure to install python, docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS desktop with the installer, it should already include docker compose.
+To get started, you will first want to create an open weather map account, and retrieve an API key. The API keys take a few hours (up to 12+ sometimes), so be patient. There is a code snippet in the python installation section below for testing your new api key on your local IDE/editor, before attempting the airflow DAG version.
+
+This activity requires docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS desktop with the installer, it should already include docker compose. In addition, you should also have an AWS account, access/secret key, and a GCP service account. Instructions for setting up your cloud accounts can be found in the requirements wiki.
 
 ### a. Python
 
 Install python >=3.7 on your local machine. Note, the docker image in this activity uses a different (older) version of python. It's useful to have a local (and newer) version of python installed for writing/testing snippets of code (i.e. testing if your open weather map api key is valid since it takes a few hours to initiate)
+
+```python
+import requests
+import pprint
+
+
+# Bohorok, Northern Sumatra lat / long
+lat_long = {'lat': 3.5553, 'long': 98.1448}
+# Chicago, Illinois lat / long
+lat_long = {'lat': 41.8781, 'long': 87.6298}
+open_weather_api_key = '' # put your api key here inside of single quotes
+open_weather_api_response = requests.get(
+            url=f"https://api.openweathermap.org/data/2.5/weather?lat={lat_long['lat']}&lon={lat_long['long']}&appid={open_weather_api_key}")
+weather_data_content = open_weather_api_response.json()
+main_weather_content = weather_data_content['main']
+pprint.pprint(main_weather_content)
+```
+
 
 Python 3.11.4 is probably the best version to install as of 6/21/23
 
@@ -42,6 +62,8 @@ To verify python was properly installed, open terminal/command line/powershell a
 `python --version` (Windows OS)
 
 ### b. Docker
+
+Docker has an installer available. To download docker via the installer, see the [docker installation requirements](https://github.com/mikestack15/orangutan-stem/wiki/Requirements#iii-docker-and-docker-compose)
 
 To verify you have docker,
 
