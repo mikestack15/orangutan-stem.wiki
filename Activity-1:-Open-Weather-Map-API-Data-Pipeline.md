@@ -182,7 +182,7 @@ C. Connection for Google Cloud
 1. create a google cloud storage bucket `orangutan-orchard` and make sure your service account has appropriate permissions
 2. create a connection id, `google_cloud_default` with Connection Type `Google Cloud`
 3. populate project-id, and add the following scopes:
-* `https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/sheets`
+* `https://www.googleapis.com/auth/cloud-platform`
 4. copy and paste your gcp service account json file contents to the `Keyfile JSON` field
 
 Once all of these connections are setup, and your open weather map api key is properly activated, the DAG should run end-to-end! Your buckets in S3/GCS, and bigquery dataset/table need to be created for the dag to work.
