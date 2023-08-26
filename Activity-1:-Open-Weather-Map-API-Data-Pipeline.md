@@ -40,7 +40,7 @@ import pprint
 # Bohorok, Northern Sumatra lat / long
 lat_long = {'lat': 3.5553, 'long': 98.1448}
 # Chicago, Illinois lat / long
-lat_long = {'lat': 41.8781, 'long': 87.6298}
+# lat_long = {'lat': 41.8781, 'long': 87.6298}
 open_weather_api_key = '' # put your api key here inside of single quotes
 open_weather_api_response = requests.get(
             url=f"https://api.openweathermap.org/data/2.5/weather?lat={lat_long['lat']}&lon={lat_long['long']}&appid={open_weather_api_key}")
