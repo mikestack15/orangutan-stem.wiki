@@ -84,6 +84,8 @@ This will show what containers, and how many containers are running on your mach
 
 In the youtube video, I will be using VS (Visual Studio) Code. This is a free open-source development editor. Note, this is not a traditional IDE (integrated development environment) such as PyCharm, but it is very popular amongst developers. With all of the extensions VS Code offers, it works very similarly to a traditional IDE.
 
+(VS Code Download)[https://code.visualstudio.com/download]
+
 
 ### d. git
 
