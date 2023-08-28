@@ -117,13 +117,13 @@ Once you are in the new directory, you will clone the `orangutan-stem` codebase 
 
 If this is your first time using the git cli, you may be prompted for some authentication/permissions in order to successfully clone the codebase.
 
-## V. Run Docker Container (Locally)
+## V. Run Docker (Locally)
 
 Once the codebase is cloned, change directories into the airflow folder
 
 `cd orangutan-stem/airflow`
 
-Once you are in the airflow directory, you will see a yaml file called, 'docker-compose.yaml'
+Once you are in the airflow directory, you will see a yaml file called, 'docker-compose.yaml'. Docker Compose, is a tool for defining and running multi-container Docker applications. It allows you to define your application's services, networks, and volumes in a single file called docker-compose.yaml. With Docker Compose, you can define how multiple containers work together to build a complex application. The public docker image can be found in [Docker Hub](https://hub.docker.com/r/apache/airflow).
 
 Run the following command to start the container,
 
@@ -131,6 +131,8 @@ Run the following command to start the container,
 
 ![](https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/airflow_docker_compose_up.png)
 
+
+When you run docker-compose up, Docker Compose reads the configuration from the file, pulls the necessary images (if not already available), and creates containers for each service defined in the docker-compose.yaml file.
 
 There are a lot of ways to set up airflow. Virtual environments, custom machine setup, kubernetes, cloud hosted (GCP-Cloud Composer, AWS-MWAA) and docker just to name the most popular. My preferred approach is with a docker container. It's simple, portable, and can work very well in production-grade enterprise applications. In this demo, I will show how to run it on your local machine, and on a server (AWS EC2)
 
