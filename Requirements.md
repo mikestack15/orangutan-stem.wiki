@@ -34,7 +34,21 @@ This will prompt you for your Access Key and Secret Access Key, default region, 
 
 This will list all of the buckets you have in the s3 account that the access keys grant permissions to list.
 
+### Create `orangutan-orchard` S3 project bucket.
+
+In all of the activities, we will be using the same buckets, and the code directly pulled from this repository. If you want the code to work as cloned, be sure you have a bucket in AWS called, `orangutan-orchard`
+
 ## II. GCP Account
+
+### Create `orangutan-orchard` Google Cloud Storage (GCS) bucket
+
+Just like on S3, you will want to create a bucket in GCS called, `orangutan-orchard`
+
+### Create `orangutan-orchard` GCP project-id
+
+If you are creating your GCP account for the first time, you can call your project-id, `orangutan-orchard`. If you already have a GCP account, you can add a new project to GCP by selecting your project at the top ribbon, and clicking the 'new project' button.
+
+When you create your service account in the steps below, be sure to associate the service account to `orangutan-orchard`
 
 ### How to Set Up a Google Cloud Platform (GCP) Service Account
 
@@ -85,6 +99,20 @@ gcloud auth activate-service-account [ACCOUNT] --key-file=[PATH]
 ```
 
 Replace `[ACCOUNT]` with the email address of the service account and `[PATH]` with the path to the downloaded key file.
+
+### Service Account IAM & Permissions
+
+Be sure to grant the following permissions to your service account on GCP:
+```
+BigQuery Admin
+BigQuery Data Editor
+BigQuery Data Owner
+BigQuery Job User
+Storage Admin
+Storage Object Admin
+Storage Object Creator
+Storage Transfer Admin
+```
 
 ## Additional Resources
 - [GCP Service Accounts Documentation](https://cloud.google.com/iam/docs/service-accounts)
