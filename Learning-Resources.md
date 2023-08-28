@@ -65,5 +65,6 @@ This learning track will equip you with the skills you need to understand the `o
 2. Sarah Floris (Machine Learning, Software Engineering)
 3. Chip Huyen (Machine Learning, Data)
 4. Marc Lamberti (Data Engineering-Airflow)
+6. Ben Rogojan (Data Engineering, Data Science, and Data Analysis)
 
 [Home](https://github.com/mikestack15/orangutan-stem/wiki)
