@@ -157,7 +157,7 @@ You can click this dag, and attempt running it, however, it will fail on the sec
 
 ## VII. Setting up Connections (Locally and Server-side)
 
-You will need to set up three connections for this extract_open_weather_data_to_lake DAG to run successfully:
+You will need to set up a bucket in S3 and GCS, a BigQuery dataset and table, and three connections for this extract_open_weather_data_to_lake DAG to run successfully:
 
 A. Connection for S3
 * `aws_default` // Connection Type: `Amazon Web Services` // Requires AWS account/access keys/S3 bucket setup
@@ -173,7 +173,7 @@ B. Connection for BigQuery
 1. create a connection id, `bigquery_default` with Connection Type `Google Cloud`
 2. enter your gcp project-id
 3. add the scopes 
-* `https://www.googleapis.com/auth/bigquery,https://www.googleapis.com/auth/cloud-platform` 
+* `https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/bigquery` 
 4. copy and paste your gcp service account json file contents to the `Keyfile JSON` field (see Requirements wiki on how to create this)
 5. create a dataset/table in bigquery in GCP BigQuery UI
 
