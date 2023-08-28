@@ -14,7 +14,7 @@ This learning track will equip you with the skills you need to understand the `o
 4. [Learn Python (DataCamp)](https://www.learnpython.org/)
 
 
-## 1b. Computer Science and Software Engineering Foundations
+## Ib. Computer Science and Software Engineering Foundations
 1. [How Computers Work: Crash Course Computer Science](https://www.youtube.com/watch?v=tpIctyqH29Q&list=PLH2l6uzC4UEW0s7-KewFLBC1D0l6XRfye)
 2. [Data Structures and Algorithms in Python](https://www.youtube.com/watch?v=qvLnteVcC8Q&list=PL1SWSsc5Gso_Cw5Pj2_IAAGuyio0O1x3o)
 3. [Operating Systems: Linux Beginner's Course](https://www.youtube.com/watch?v=sWbUDq4S6Y8)
