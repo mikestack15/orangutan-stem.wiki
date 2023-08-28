@@ -6,25 +6,22 @@ This learning track will equip you with the skills you need to understand the `o
 
 [Home](https://github.com/mikestack15/orangutan-stem/wiki)
 
-## Ia. Python
+## Ia. Python, Computer Science, and Software Engineering Foundations
 
 1. [Python Beginner's Guide](https://wiki.python.org/moin/BeginnersGuide)
 2. [Real Python](https://realpython.com/)
 3. [Microsoft Trainings](https://learn.microsoft.com/en-us/training/paths/beginner-python/)
 4. [Learn Python (DataCamp)](https://www.learnpython.org/)
-
-
-## Ib. Computer Science and Software Engineering Foundations
-1. [How Computers Work: Crash Course Computer Science](https://www.youtube.com/watch?v=tpIctyqH29Q&list=PLH2l6uzC4UEW0s7-KewFLBC1D0l6XRfye)
-2. [Data Structures and Algorithms in Python](https://www.youtube.com/watch?v=qvLnteVcC8Q&list=PL1SWSsc5Gso_Cw5Pj2_IAAGuyio0O1x3o)
-3. [Operating Systems: Linux Beginner's Course](https://www.youtube.com/watch?v=sWbUDq4S6Y8)
-4. [Command Line](https://www.youtube.com/watch?v=uwAqEzhyjtw)
-5. [API's: API's with Python](https://www.youtube.com/watch?v=qbLc5a9jdXo)
-6. [Databases: Postgresql](https://www.youtube.com/watch?v=qw--VYLpxG4)
-7. [Networks: Network Engineering](https://www.youtube.com/watch?v=qiQR5rTSshw)
-8. [Testing: PyTest](https://www.youtube.com/watch?v=mzlH8lp4ISA)
-9. [System Administration: Linux System Administration](https://www.youtube.com/watch?v=UCr04qIB7uc)
-10. [Servers: EC2](https://www.youtube.com/watch?v=eaicwmnSdCs&t=4s)
+5. [How Computers Work: Crash Course Computer Science](https://www.youtube.com/watch?v=tpIctyqH29Q&list=PLH2l6uzC4UEW0s7-KewFLBC1D0l6XRfye)
+6. [Data Structures and Algorithms in Python](https://www.youtube.com/watch?v=qvLnteVcC8Q&list=PL1SWSsc5Gso_Cw5Pj2_IAAGuyio0O1x3o)
+7. [Operating Systems: Linux Beginner's Course](https://www.youtube.com/watch?v=sWbUDq4S6Y8)
+8. [Command Line](https://www.youtube.com/watch?v=uwAqEzhyjtw)
+9. [API's: API's with Python](https://www.youtube.com/watch?v=qbLc5a9jdXo)
+10. [Databases: Postgresql](https://www.youtube.com/watch?v=qw--VYLpxG4)
+11. [Networks: Network Engineering](https://www.youtube.com/watch?v=qiQR5rTSshw)
+12. [Testing: PyTest](https://www.youtube.com/watch?v=mzlH8lp4ISA)
+13. [System Administration: Linux System Administration](https://www.youtube.com/watch?v=UCr04qIB7uc)
+14. [Servers: EC2](https://www.youtube.com/watch?v=eaicwmnSdCs&t=4s)
 
 
 ## II. SQL
