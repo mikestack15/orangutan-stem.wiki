@@ -153,24 +153,24 @@ On the Variables page, create a new variable by clicking the blue box with a plu
 
 Once you have the variable set up, the red error banner will disappear (give it a minute and refresh browser), and you will see a dag called, 'extract_open_weather_data_to_lake'
 
-You can click this dag, and attempt running it, however, it will fail on the second task since you have not configured the aws connection to write out the data retrieved from the open weather map api to s3. The third task will also fail without `bigquery-default` and `google-cloud-default` connections set up.
+You can click this dag, and attempt running it, however, it will fail on the second task since you have not configured the aws connection to write out the data retrieved from the open weather map api to s3. The third task will also fail without `bigquery_default` and `google_cloud_default` connections set up.
 
 ## VII. Setting up Connections (Locally and Server-side)
 
 You will need to set up a bucket in S3 and GCS, a BigQuery dataset and table, and three connections for this extract_open_weather_data_to_lake DAG to run successfully:
 
 A. Connection for S3
-* `aws-default` // Connection Type: `Amazon Web Services` // Requires AWS account/access keys/S3 bucket setup
+* `aws_default` // Connection Type: `Amazon Web Services` // Requires AWS account/access keys/S3 bucket setup
 
 1. create a bucket in s3 called, `orangutan-orchard`
 2. go to airflow webserver UI, at the top banner, click Admin -> Connections
-3. Create a connection id, `aws-default`, with connection type `Amazon Web Services`
+3. Create a connection id, `aws_default`, with connection type `Amazon Web Services`
 4. Add your AWS Access Key and AWS Secret Access Key to the appropriate fields and click save
 
 B. Connection for BigQuery
-* `bigquery-default` // Connection Type: `Google Cloud` // Requires GCP Account/BigQuery enabled/scopes listed enabled
+* `bigquery_default` // Connection Type: `Google Cloud` // Requires GCP Account/BigQuery enabled/scopes listed enabled
 
-1. create a connection id, `bigquery-default` with Connection Type `Google Cloud`
+1. create a connection id, `bigquery_default` with Connection Type `Google Cloud`
 2. enter your gcp project-id
 3. add the scopes 
 * `https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/bigquery` 
@@ -181,7 +181,7 @@ B. Connection for BigQuery
 * table: `raw_ingested_main_weather_content`
 
 C. Connection for Google Cloud
-* `google-cloud-default` // Connection Type: `Google Cloud` // Requires GCP Account/Cloud Storage+bucket setup/scopes listed enabled
+* `google_cloud_default` // Connection Type: `Google Cloud` // Requires GCP Account/Cloud Storage+bucket setup/scopes listed enabled
 
 1. create a google cloud storage bucket `orangutan-orchard` and make sure your service account has appropriate permissions
 2. create a connection id, `google_cloud_default` with Connection Type `Google Cloud`
