@@ -18,6 +18,8 @@ YouTube Video Walkthrough: Available August 26th, 2023!
 * GCP (GCS, BigQuery)
 * Ubuntu
 
+Be sure to have your AWS and GCP accounts created before starting the activity! For information on setting up your cloud accounts, see the [Requirements Wiki](https://github.com/mikestack15/orangutan-stem/wiki/Requirements)
+
 
 ## II. Objective 
 
@@ -360,12 +362,14 @@ AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE=false
 
 `docker compose run airflow-cli bash`
 
-`airflow users create \
+```bash
+airflow users create \
           --username admin \
           --firstname FIRST_NAME \
           --lastname LAST_NAME \
           --role Admin \
-          --email admin@example.org`
+          --email admin@example.org
+```
 
 Assign a complex password, and delete the airflow user with the following command,
 
@@ -373,14 +377,16 @@ Assign a complex password, and delete the airflow user with the following comman
 
 You will need the user 'airflow' created and saved in the database in order for `docker compose up` commands to work, so recreate it again, but with a secure password (not password==airflow)
 
-`airflow users create \
+```bash
+airflow users create \
           --username airflow \
           --firstname Airflow \
           --lastname Airflow \
           --role Admin \
           --email airflow@example.org`
+```### ### 
 
-to kill the docker container running airflow-cli after complete with the steps above, open a new ssh terminal to your ec2 server and type,
+To kill the docker container running airflow-cli after complete with the steps above, open a new ssh terminal to your ec2 server and type,
 
 `docker ps` to identify which container is running airflow-cli
 
