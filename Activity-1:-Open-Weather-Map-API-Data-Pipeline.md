@@ -125,7 +125,7 @@ Once the codebase is cloned, change directories into the airflow folder
 
 Once you are in the airflow directory, you will see a yaml file called, 'docker-compose.yaml'. Docker Compose, is a tool for defining and running multi-container Docker applications. It allows you to define your application's services, networks, and volumes in a single file called docker-compose.yaml. With Docker Compose, you can define how multiple containers work together to build a complex application. The public docker image can be found in [Docker Hub](https://hub.docker.com/r/apache/airflow).
 
-Run the following command to start the container,
+Within the orangutan-stem/airflow directory, run the following command to start up airflow locally,
 
 `docker-compose up`
 
