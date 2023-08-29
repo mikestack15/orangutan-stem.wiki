@@ -3,6 +3,8 @@
 * [Orangutan STEM Intro Video](https://www.youtube.com/watch?v=mPYHebRWcWU)
 
 * Activity 1: Open Weather Map API data pipeline with AWS EC2, Docker, Airflow, S3, GCS, and BigQuery
+  * [Apache Airflow Docker Setup with Open Weather API, AWS, & GCP | 2023, Part 1: Local Machine Setup
+](https://youtu.be/r5g5T2Sf544)
 
 * Activity 2: Raspberry Pi Still-Frame Optic Sensor Pipeline
 
