@@ -5,10 +5,13 @@
 ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 
-
-YouTube Video Walkthrough: Available August 26th, 2023!
-
 [Home](https://github.com/mikestack15/orangutan-stem/wiki)
+
+
+## YouTube Video Walkthroughs
+* [Apache Airflow Docker Setup with Open Weather API, AWS, & GCP | 2023 Part 1 (Local Machine Setup)
+](https://youtu.be/r5g5T2Sf544)
+
 
 ## I. Tools
 * Python
