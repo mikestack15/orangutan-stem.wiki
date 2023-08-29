@@ -49,6 +49,11 @@
 
 * Data Processing with PySpark
 
+* Streaming Pipelines Overview
+
+* Kafka Overview
+
+* Flink Overview
 
 
 More to come in the future on broader STEM topics, AI tools, and hosting off-grid low-bandwidth data systems!
