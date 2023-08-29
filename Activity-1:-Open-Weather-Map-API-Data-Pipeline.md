@@ -9,7 +9,7 @@
 
 
 ## YouTube Video Walkthroughs
-* [Apache Airflow Docker Setup with Open Weather API, AWS, & GCP | 2023 Part 1 (Local Machine Setup)
+* [Apache Airflow Docker Setup with Open Weather API, AWS, & GCP | 2023, Part 1: Local Machine Setup
 ](https://youtu.be/r5g5T2Sf544)
 
 
