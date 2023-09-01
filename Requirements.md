@@ -91,7 +91,7 @@ On the left-hand sidebar, scroll down to "IAM & Admin" and then click on "Servic
 - Click "Add Key" and choose the key type (typically JSON).
 - This will download a key file. Store this file securely, as it provides access to your GCP resources. We will be copying and pasting the json file contents into airflow to set up gcp connections.
 
-### 8. Activate the Service Account (Optional)
+### 8. Activate the Service Account
 If you are using the Google Cloud SDK, you can activate the service account using the following command:
 
 ```bash
