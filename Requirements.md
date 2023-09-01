@@ -66,7 +66,7 @@ Service accounts in Google Cloud Platform (GCP) provide a way for applications a
 Navigate to the Google Cloud Console by visiting [https://console.cloud.google.com/](https://console.cloud.google.com/).
 
 ### 2. Select Your Project
-Once logged in, select the project where you want to create the service account from the "Select a Project" dropdown.
+Once logged in, select the project where you want to create the service account from the "Select a Project" dropdown. You will want to have a project called, `orangutan-orchard` for all of the activities used in the codebase and wiki's.
 
 ### 3. Navigate to IAM & Admin
 On the left-hand sidebar, scroll down to "IAM & Admin" and then click on "Service accounts."
