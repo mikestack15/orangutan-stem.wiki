@@ -31,7 +31,7 @@ Set up your local environment, Linux server, and cloud services by pulling code 
 ## III. Local environment setup
 To get started, you will first want to create an open weather map account, and retrieve an API key. The API keys take a few hours (up to 12+ sometimes), so be patient. To create an open weather map account, see the [Open Weather Map API](https://github.com/mikestack15/orangutan-stem/wiki/Requirements#iv-open-weather-map-api) section in the requirements wiki. There is a code snippet in the python installation section below for testing your new api key on your local IDE/editor, before attempting the airflow DAG version.
 
-This activity requires docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS desktop with the installer, it should already include docker compose. In addition, you should also have an AWS account, access/secret key, and a GCP service account. Instructions for setting up your cloud accounts can be found in the requirements wiki.
+This activity requires docker (+ docker compose), and git. If you install docker on a windows, linux, or MacOS desktop with the installer, it should already include docker compose. In addition, you should also have an AWS account, access/secret key, and a GCP service account. Instructions for setting up your cloud accounts can be found in the [Requirements wiki.](https://github.com/mikestack15/orangutan-stem/wiki/Requirements)
 
 ### a. Python
 
@@ -134,7 +134,7 @@ According to [airflow's documentation](https://airflow.apache.org/docs/apache-ai
 
 within the `orangutan-stem/airflow` directory to initialize the database. It should work for the local docker setup without this command, but will not work without this command on the server-side setup. More on this in the later sections.
 
-Within the orangutan-stem/airflow directory, run the following command to start up airflow locally,
+Within the `orangutan-stem/airflow` directory, run the following command to start up airflow locally,
 
 `docker-compose up`
 
