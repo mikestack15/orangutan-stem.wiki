@@ -203,11 +203,12 @@ Once all of these connections are setup, and your open weather map api key is pr
 
 ## VIII. Setting up this build on EC2 Server with Docker Traefik, Route 53, and Elastic IP (Server-side)
 
-If you navigate through the `orangutan-stem` codebase, you will see that there are several .yml/.yaml files in various directories. Based on where and how we run `docker compose`, we can utilize specific yaml files in this codebase (as you originally cloned it) to run on an EC2 server. Note, you will have to update some code in the traefik.yml file found in `airflow/compose/prod/traefik/traefik.yml` More is explained on this further down.
+In this section, which marks the beginning of Part 2 of our YouTube video walkthrough, we'll focus on engineers looking to set up an Airflow Docker server on AWS EC2. Cost considerations are essential, so let's dive into that. For this setup, you'll need at least a t2.large EC2 instance, though a t2.xlarge is recommended for production-grade environments. The hourly rate for these instances starts at approximately $0.07/hour. AWS does offer cloud credits, but once they're depleted, you'll need to budget for ongoing operational costs. Make sure that your cloud billing account is prepared for these expenses to ensure that the cost of running this build server-side is justified. If you're pursuing this activity solely for learning purposes, it's crucial to shut down your EC2 instance once you've completed the activity to avoid incurring additional charges.
+
+
+If you navigate through the `orangutan-stem` codebase, you will see that there are several .yml/.yaml files in various directories. Based on where and how we run `docker-compose`, we can utilize specific yaml files in this codebase (as you originally cloned it) to run on an EC2 server. Note, you will have to update some code in the traefik.yml file found in `airflow/compose/prod/traefik/traefik.yml` More is explained on this further down. Just like the local airflow setup, we will use `docker-compose` to run our airflow docker application. 
 
 ### a. Setup EC2 Server
-
-Just like the local airflow setup, we will use docker compose to run our container. 
 
 1. Create an EC2 instance with the latest ubuntu version (22.04.3 LTS)
 2. For instance type (size) be sure to select a t2.large/t2.xlarge since docker requires a good chunk of cpu/memory. Also be sure to make <=200gb of storage on your ec2 instance.
