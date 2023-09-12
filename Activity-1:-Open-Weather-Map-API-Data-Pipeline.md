@@ -156,6 +156,8 @@ After `docker-compose up` finishes running, you can go to [localhost:8080](http:
 
 Once you are logged in, you will see a red banner stating that one of the dag's in the dagbag is broken. This is okay, it is indicating that we need to set up a declared variable in the dag. To do this, go to the top ribbon, under Admin > Variables.
 
+![](https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/weather_api_dag_import_error_missing_variable.png)
+
 ![](https://github.com/mikestack15/orangutan-stem/blob/main/docs/wiki_pics/airflow_variables.png)
 
 On the Variables page, create a new variable by clicking the blue box with a plus-sign in it. Be sure to name the key, 'open_weather_api_key', and put your Open Weather Map API key you were given as the val. To create an Open Weather Map API key, see [the Requirements Wiki](https://github.com/mikestack15/orangutan-stem/wiki/Requirements#iv-open-weather-map-api).
