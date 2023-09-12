@@ -12,7 +12,7 @@
 
 * Activity 4: Raspberry Pi temperature, humidity, and pressure data pipeline
 
-* Activity 5: Drone Survey Image Data Pipeline with opencv, YOLOv8, and Nvidia Jetson Nano Dev Kit
+* Activity 5: Drone Survey Image Data Pipeline with opencv, YOLOv8, and Nvidia Orin Nano Dev Kit
 
 * Activity 6: Raspberry Pi Soil Sensor Data Pipeline
 
