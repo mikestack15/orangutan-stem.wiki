@@ -9,8 +9,15 @@
 
 
 ## YouTube Video Walkthroughs
+
+Part One of the Video Walkthrough
 * [Apache Airflow Docker Setup with Open Weather API, AWS, & GCP | 2023, Part 1: Local Machine Setup
 ](https://youtu.be/r5g5T2Sf544)
+
+
+Part Two of the Video Walkthrough starts at section [VIII.](https://github.com/mikestack15/orangutan-stem/wiki/Activity-1:-Open-Weather-Map-API-Data-Pipeline#viii-setting-up-this-build-on-ec2-server-with-docker-traefik-route-53-and-elastic-ip-server-side)
+
+
 
 
 ## I. Tools
