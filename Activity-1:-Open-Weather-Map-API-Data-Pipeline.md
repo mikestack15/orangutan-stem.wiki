@@ -405,7 +405,7 @@ airflow users create \
           --firstname Airflow \
           --lastname Airflow \
           --role Admin \
-          --email airflow@example.org`
+          --email airflow@example.org
 ```
 
 To kill the docker container running airflow-cli after complete with the steps above, open a new ssh terminal to your ec2 server and type,
