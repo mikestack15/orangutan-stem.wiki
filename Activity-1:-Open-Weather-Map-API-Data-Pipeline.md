@@ -16,6 +16,7 @@ Part One of the Video Walkthrough
 
 
 Part Two of the Video Walkthrough starts at section [VIII.](https://github.com/mikestack15/orangutan-stem/wiki/Activity-1:-Open-Weather-Map-API-Data-Pipeline#viii-setting-up-this-build-on-ec2-server-with-docker-traefik-route-53-and-elastic-ip-server-side)
+* [Airflow Docker Setup with Open Weather API, EC2, Route 53 | 2023 Part 2 (EC2 Server-Side Setup)](https://youtu.be/_gVVVt9JJfY?si=tjYijDdtdwhppJmy)
 
 
 
