@@ -276,23 +276,23 @@ Git should be installed by default on the ec2 server ubuntu linux distro. To che
 ## X. Install Docker on EC2 Server
 Once the codebase is cloned, you will have to install docker and docker compose. This has to be done through ssh command line/terminal. Be sure to do this in the EC2 instance terminal you should already be presently in.
 
-Update the apt package index and install packages to allow apt to use a repository over HTTPS and Add Docker's official GPG key:
+Update the apt package index and install packages to allow apt to use a repository over HTTPS and Add Docker's official GPG key. The second command block is for setting up the repository
 
 ```bash
+# Add Docker's official GPG key:
 sudo apt-get update
 sudo apt-get install ca-certificates curl gnupg
 sudo install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+# Add the repository to Apt sources:
+echo \
+  "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+  "$(. /etc/os-release && echo "$VERSION_CODENAME")" stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
 ```
-
-
-Use the following command to set up the repository:
-
-```bash
-echo \ "deb [arch=\"$(dpkg --print-architecture)\" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \ \"$(. /etc/os-release && echo \"$VERSION_CODENAME\")\" stable" | \ sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-```
-
 
 Update the apt package index
 
